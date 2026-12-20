@@ -145,7 +145,7 @@ const axizTeam = {
     socials:{
      x:'https://x.com/uorvy?s=11',
      xSub:'https://x.com/takakousuburori?s=11',
-     youtube:'https://youtube.com/@identityv5277?si=49pUqCo48-ylMXfs'
+     youtube:'https://youtube.com/@identityv5277?si=49pUqCo48-ylMXfs',
      tiktok:'',
      instagram:'',
     }
