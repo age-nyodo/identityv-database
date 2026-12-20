@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ja">
 <head>
@@ -51,7 +52,9 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
 .person{display:flex;justify-content:space-between;align-items:center;padding:13px 2px;border-bottom:1px solid #eef1f5;color:#33445a;font-size:13px}
 .person button{border:0;background:none;color:inherit;text-align:left;padding:0}
 .person button:hover{color:#315b89}
-.role{font-size:9px;color:#9aa5b2;letter-spacing:.08em}
+.person-name{display:block}
+.person-reading{display:block;font-size:10px;color:#9aa5b2;margin-top:4px}
+.role{font-size:9px;color:#9aa5b2;letter-spacing:.08em;white-space:nowrap;margin-left:8px}
 .teamlist{border-top:1px solid var(--line)}
 .teamrow{display:flex;align-items:baseline;gap:15px;padding:19px 5px;border-bottom:1px solid var(--line);width:100%;background:white;border-left:0;border-right:0;border-top:0;text-align:left}
 .teamrow:hover{background:#fafbfd}
@@ -81,6 +84,7 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
  .page-title h1{font-size:25px}
  .fullname{font-size:10px}
  .sectionhead{margin-top:32px}
+ .detail{padding:20px}
 }
 </style>
 </head>
@@ -126,30 +130,24 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
  </p>
 </section>
 
-
 <section id="players" class="view">
  <button class="back" onclick="go('home')">← HOME</button>
-
  <div class="page-title">
   <div><h1>PLAYERS</h1><p>選手一覧</p></div>
   <p>JAPAN</p>
  </div>
-
  <div class="tabs">
   <button class="tab active" data-tab="active" onclick="playerTab('active',this)">ACTIVE PLAYERS</button>
   <button class="tab" data-tab="retired" onclick="playerTab('retired',this)">RETIRED PLAYERS</button>
  </div>
-
  <div class="filterrow">
   <select id="teamFilter" onchange="renderPlayers()">
    <option value="">すべてのチーム</option>
   </select>
   <span class="count" id="playerCount"></span>
  </div>
-
  <div id="playerList"></div>
 </section>
-
 
 <section id="teams" class="view">
  <button class="back" onclick="go('home')">← HOME</button>
@@ -160,12 +158,10 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
  <div class="teamlist" id="teamList"></div>
 </section>
 
-
 <section id="detail" class="view">
  <button class="back" onclick="go(lastPage)">← BACK</button>
  <div id="detailContent"></div>
 </section>
-
 
 <section id="placeholder" class="view">
  <button class="back" onclick="go('home')">← HOME</button>
@@ -175,14 +171,12 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
  <p class="empty">このセクションは今後追加予定です。</p>
 </section>
 
-
 <div class="footer">
  <span>IdentityV Esports データベース</span>
  <span>PROTOTYPE 0.3</span>
 </div>
 
 </main>
-
 
 <script>
 
@@ -193,10 +187,13 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
    選手やスタッフを追加するときは、
    この部分のデータを書き換えてください。
 
+   name：選手名
    reading：読み方
+   category：サバイバー / ハンター
    duties：担当職種・役割
+   aliases：別名
+   birthday：生年月日
 */
-
 
 const teams = [
 
@@ -239,6 +236,20 @@ const teams = [
     reading:'すこーぴおん',
     duties:[],
     category:'サバイバー'
+   },
+   {
+    id:'yun',
+    name:'Yun',
+    reading:'',
+    duties:[],
+    category:'ハンター'
+   },
+   {
+    id:'yukakina',
+    name:'yukakina',
+    reading:'',
+    duties:[],
+    category:'ハンター'
    }
   ],
 
@@ -269,39 +280,51 @@ const teams = [
  {
   id:'AXIZ',
   name:'AXIZ WAVE',
+
   players:[
    {
-    id:'Atto(あっと)',
-    duties:['IGL','サブ救助','解読','チェイス'],
+    id:'nyan',
+    name:'Nyan',
+    reading:'にゃん',
+    duties:[],
+    category:'サバイバー',
+    aliases:[
+     {name:'Nyoudou',reading:'尿道'},
+     {name:'Nyodo',reading:'にょど'},
+     {name:'Nyado',reading:'にゃど'}
+    ],
+    birthday:'2001/9/28'
+   },
+   {
+    id:'atto',
+    name:'Atto',
+    reading:'あっと',
+    duties:[],
     category:'サバイバー'
    },
    {
-    id:'Nyan(にゃん)',
-    duties:['粘着','チェイス','サブ救助'],
+    id:'takakou',
+    name:'Takakou',
+    reading:'たかこう',
+    duties:[],
     category:'サバイバー'
    },
    {
-    id:'emmko',
-    name:'Emmko',
-    reading:'えむこ',
-    duties:['サブ救助','チェイス'],
+    id:'zuter',
+    name:'zuter',
+    reading:'ずーたー',
+    duties:[],
     category:'サバイバー'
    },
    {
-    id:'nameko',
-    name:'Nameko',
-    reading:'なめこ',
-    duties:['粘着','チェイス'],
-    category:'サバイバー'
-   },
-   {
-    id:'scorpion',
-    name:'Scorpion',
-    reading:'すこーぴおん',
+    id:'monop',
+    name:'monoP',
+    reading:'ものぴー',
     duties:[],
     category:'サバイバー'
    }
   ],
+
   coaches:[],
   managers:[],
   history:[],
@@ -372,7 +395,6 @@ const teams = [
 
 
 /* 引退選手 */
-
 const retired = [];
 
 
@@ -382,7 +404,6 @@ const retired = [];
 
 let currentTab='active';
 let lastPage='players';
-
 
 function go(id,btn){
 
@@ -402,7 +423,6 @@ function go(id,btn){
 
  if(id==='players')renderPlayers();
  if(id==='teams')renderTeams();
-
 }
 
 
@@ -422,7 +442,6 @@ function escapeHTML(value){
 
 }
 
-
 function getAllPeople(team){
 
  return [
@@ -432,7 +451,6 @@ function getAllPeople(team){
  ];
 
 }
-
 
 function findPerson(id){
 
@@ -445,9 +463,7 @@ function findPerson(id){
    if(person){
     return {person,team,type};
    }
-
   }
-
  }
 
  const old=retired.find(p=>p.id===id);
@@ -457,20 +473,44 @@ function findPerson(id){
  }
 
  return null;
-
 }
 
 
+/* 選手名と読み方を表示 */
+
 function personButton(person){
+
+ const reading=person.reading
+  ?`<span class="person-reading">${escapeHTML(person.reading)}</span>`
+  :'';
 
  return `
   <div class="person">
    <button onclick="showPerson('${escapeHTML(person.id)}')">
-    ${escapeHTML(person.name)}
+    <span class="person-name">${escapeHTML(person.name)}</span>
+    ${reading}
    </button>
    <span class="role">${escapeHTML(person.category||'')}</span>
   </div>
  `;
+}
+
+
+/* 検索用テキスト */
+
+function personSearchText(person){
+
+ const aliases=(person.aliases||[])
+  .map(a=>a.name+' '+a.reading)
+  .join(' ');
+
+ return [
+  person.name,
+  person.reading,
+  person.category,
+  ...(person.duties||[]),
+  aliases
+ ].join(' ').toLowerCase();
 
 }
 
@@ -492,28 +532,22 @@ function playerTab(tab,btn){
   tab==='active'?'':'none';
 
  renderPlayers();
-
 }
 
 
 function renderPlayers(){
 
  const searchInput=document.getElementById('globalSearch');
-
  const q=(searchInput?.value||'').toLowerCase();
-
  const filter=document.getElementById('teamFilter').value;
 
  let html='';
  let count=0;
 
-
- /* 引退選手 */
-
  if(currentTab==='retired'){
 
   const list=retired.filter(p=>
-   p.name.toLowerCase().includes(q)
+   personSearchText(p).includes(q)
   );
 
   count=list.length;
@@ -525,12 +559,7 @@ function renderPlayers(){
       .join('')+'</div>'
    :'<div class="empty">該当する選手はいません。</div>';
 
- }
-
-
- /* 現役選手 */
-
- else{
+ }else{
 
   teams
    .filter(t=>
@@ -539,13 +568,14 @@ function renderPlayers(){
      !q||
      t.id.toLowerCase().includes(q)||
      t.name.toLowerCase().includes(q)||
-     getAllPeople(t).some(p=>p.name.toLowerCase().includes(q))
+     getAllPeople(t).some(p=>personSearchText(p).includes(q))
     )
    )
    .sort((a,b)=>a.id.localeCompare(b.id))
    .forEach(t=>{
 
     const players=t.players
+     .filter(p=>!q||personSearchText(p).includes(q)||t.id.toLowerCase().includes(q)||t.name.toLowerCase().includes(q))
      .slice()
      .sort((a,b)=>a.name.localeCompare(b.name));
 
@@ -564,18 +594,13 @@ function renderPlayers(){
 
    });
 
-
   if(!html){
    html='<div class="empty">該当する選手はいません。</div>';
   }
-
  }
 
  document.getElementById('playerList').innerHTML=html;
-
- document.getElementById('playerCount').textContent=
-  count+' RECORDS';
-
+ document.getElementById('playerCount').textContent=count+' RECORDS';
 }
 
 
@@ -589,24 +614,21 @@ function renderTeams(){
   [...teams]
    .sort((a,b)=>a.id.localeCompare(b.id))
    .map(t=>`
-    <button class="teamrow" onclick="showTeam('${t.id}')">
+    <button class="teamrow" onclick="showTeam('${escapeHTML(t.id)}')">
      <span class="abbr">${escapeHTML(t.id)}</span>
      <span class="arrow">›</span>
     </button>
    `)
    .join('');
-
 }
 
 
 function showTeam(id){
 
  const t=teams.find(x=>x.id===id);
-
  if(!t)return;
 
  lastPage='teams';
-
 
  const roster=t.players.length
   ?t.players
@@ -616,7 +638,6 @@ function showTeam(id){
     .join('')
   :'<p>所属選手はまだ登録されていません。</p>';
 
-
  const coaches=t.coaches.length
   ?t.coaches
     .slice()
@@ -624,7 +645,6 @@ function showTeam(id){
     .map(p=>personButton(p))
     .join('')
   :'<p>コーチはまだ登録されていません。</p>';
-
 
  const managers=t.managers.length
   ?t.managers
@@ -634,13 +654,11 @@ function showTeam(id){
     .join('')
   :'<p>マネージャーはまだ登録されていません。</p>';
 
-
  document.getElementById('detailContent').innerHTML=`
 
   <div class="detail">
 
    <h2>${escapeHTML(t.id)}</h2>
-
    <div class="sub">${escapeHTML(t.name)}</div>
 
    <h3>ROSTER</h3>
@@ -656,11 +674,9 @@ function showTeam(id){
    <p>チームの歴史・過去のロスター・大会成績などを掲載する予定です。</p>
 
   </div>
-
  `;
 
  go('detail');
-
 }
 
 
@@ -671,39 +687,43 @@ function showTeam(id){
 function showPerson(id){
 
  const result=findPerson(id);
-
  if(!result)return;
 
  const {person,team,type}=result;
-
  lastPage='players';
 
-
  const category=
-  type==='players'?'選手':
   type==='coaches'?'コーチ':
   type==='managers'?'マネージャー':
-  '引退選手';
-
+  type==='retired'?'引退選手':
+  (person.category||'選手');
 
  const duties=person.duties||[];
-
  const reading=person.reading||'未登録';
 
-
  const teamName=team
-  ?`<button class="inline-link" onclick="showTeam('${team.id}')">${escapeHTML(team.id)}</button>`
+  ?`<button class="inline-link" onclick="showTeam('${escapeHTML(team.id)}')">${escapeHTML(team.id)}</button>`
   :'引退選手';
 
+ const aliases=person.aliases||[];
+
+ const aliasHTML=aliases.length
+  ?aliases.map(a=>`
+    <div class="profile-row">
+     <div class="profile-value">
+      ${escapeHTML(a.name)}
+      ${a.reading?'（'+escapeHTML(a.reading)+'）':''}
+     </div>
+    </div>
+   `).join('')
+  :'<div class="profile-value">未登録</div>';
 
  document.getElementById('detailContent').innerHTML=`
 
   <div class="detail">
 
    <h2>${escapeHTML(person.name)}</h2>
-
-   <div class="sub">${escapeHTML(category)}</div>
-
+   <div class="sub">${escapeHTML(reading)}</div>
 
    <h3>PROFILE</h3>
 
@@ -736,6 +756,17 @@ function showPerson(id){
     </div>
    </div>
 
+   ${person.birthday?`
+    <div class="profile-row">
+     <div class="profile-label">BIRTHDAY</div>
+     <div class="profile-value">${escapeHTML(person.birthday)}</div>
+    </div>
+   `:''}
+
+   ${aliases.length?`
+    <h3>ALIASES</h3>
+    ${aliasHTML}
+   `:''}
 
    <h3>TEAM HISTORY</h3>
    <p>所属チーム・所属期間を掲載する予定です。</p>
@@ -747,11 +778,9 @@ function showPerson(id){
    <p>配信・動画・SNS投稿などを掲載する予定です。</p>
 
   </div>
-
  `;
 
  go('detail');
-
 }
 
 
@@ -762,9 +791,7 @@ function showPerson(id){
 function placeholder(title){
 
  document.getElementById('placeholderTitle').textContent=title;
-
  go('placeholder');
-
 }
 
 
@@ -774,11 +801,16 @@ function placeholder(title){
 
 function globalFind(value){
 
- if(!value)return;
-
  currentTab='active';
 
- go('players');
+ if(!document.getElementById('players').classList.contains('active')){
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+  document.getElementById('players').classList.add('active');
+  window.scrollTo(0,0);
+ }
+
+ document.querySelectorAll('nav button')
+  .forEach(x=>x.classList.remove('active'));
 
  document.querySelectorAll('.tabs .tab')
   .forEach(x=>x.classList.remove('active'));
@@ -787,9 +819,7 @@ function globalFind(value){
   .classList.add('active');
 
  document.getElementById('teamFilter').value='';
-
  renderPlayers();
-
 }
 
 
@@ -800,9 +830,8 @@ function globalFind(value){
 document.getElementById('teamFilter').innerHTML=
  '<option value="">すべてのチーム</option>'+
  teams.map(t=>
-  `<option value="${t.id}">${escapeHTML(t.id)}</option>`
+  `<option value="${escapeHTML(t.id)}">${escapeHTML(t.id)}</option>`
  ).join('');
-
 
 renderPlayers();
 renderTeams();
