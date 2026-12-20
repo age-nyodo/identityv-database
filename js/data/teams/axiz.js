@@ -13,7 +13,6 @@ const axizTeam = {
      {label:'ファンマーク',value:'😼'},
      {label:'ファンアートタグ',value:'#にゃーと'}
     ],
-    teamStart:'2021/7',
     activities:[
      {period:'不明',description:'ALC_Nyodo'},
      {period:'2019.12-2020.8',description:'DT_Nyou'},
@@ -59,6 +58,15 @@ const axizTeam = {
     category:'サバイバー',
     characters:['占い師','探鉱者','幸運児','幻灯師','泣きピエロ','マイムアーティスト'],
     birthday:'2002.9.30',bloodType:'A',mbti:'ISTJ',loveMbti:'不明',
+    information:[
+     {label:'ファンマーク',value:'👑'},
+     {label:'ファンアートタグ',value:'#あっとのあーと'}
+    ],
+    activities:[
+     {period:'不明',description:'AL_Atto'},
+     {period:'2019.12-2020.8',description:'ZETA_Atto'},
+     {period:'2021.5-',description:'AXZ_Atto / AXIZ_Atto'}
+    ],
     career:[
      {period:'2022.7',description:'Identity V Japan League 2022 Summer / ベスト8'},
      {period:'2022.12',description:'Identity V Japan League 2022 Fall / 7位'},
@@ -81,7 +89,43 @@ const axizTeam = {
      youtube:'https://youtube.com/channel/UC4OZUpnuzQ5uj-_4hshnwEQ?si=9V-U80MQnbJRQuY2'
     }
    },
-   {id:'takakou',name:'Takakou',reading:'たかこう',duties:[],category:'サバイバー'},
+   {
+    id:'takakou',name:'Takakou',reading:'たかこう',
+    duties:['救助','サブ救助','機械技師'],
+    category:'サバイバー',
+    characters:['墓守','一等航海士','機械技師','空軍','傭兵'],
+    birthday:'2001.12.17',bloodType:'B',mbti:'ISFP',loveMbti:'不明',
+    information:[
+     {label:'ファンマーク',value:'🥦'},
+     {label:'ファンアートタグ',value:'#たかこうを描こう'}
+    ],
+    activities:[
+     {period:'不明',description:'AL_Takakou'},
+     {period:'2019.12-2020.8',description:'ZETA_Takakou'},
+     {period:'2022.5-',description:'AXIZ_Takakou'}
+    ],
+    career:[
+     {period:'2022.7',description:'Identity V Japan League 2022 Summer / ベスト8'},
+     {period:'2022.12',description:'Identity V Japan League 2022 Fall / 7位'},
+     {period:'2023.5',description:'Call of Abyss Ⅵ / ベスト12'},
+     {period:'2023.7',description:'Identity V Japan League 2023 Summer / 6位'},
+     {period:'2023.12',description:'Identity V Japan League 2023 Fall / 7位'},
+     {period:'2024.5',description:'Call of Abyss Ⅶ / ベスト8'},
+     {period:'2024.7',description:'Identity V Japan League 2024 Summer / 5位'},
+     {period:'2024.12',description:'Identity V Japan League 2024 Fall / 優勝'},
+     {period:'2025.5',description:'Call of Abyss Ⅷ / 3位'},
+     {period:'2025.7',description:'Identity V Japan League 2025 Summer / 3位'},
+     {period:'2025.12',description:'Identity V Japan League 2025 fall / 3位'},
+     {period:'2026.5',description:'Call of the Abyss Ⅸ / ベスト8'},
+     {period:'2026.8',description:'Identity V Japan League 2026 Summer / 4位'}
+    ],
+    awards:[],streamArchive:'',
+    socials:{
+     x:'https://x.com/_yuker_?s=11',
+     xSub:'https://x.com/atto___sub?s=11',
+     youtube:'https://youtube.com/channel/UC4OZUpnuzQ5uj-_4hshnwEQ?si=9V-U80MQnbJRQuY2'
+    }
+   },
    {id:'zuter',name:'zuter',reading:'ずーたー',duties:[],category:'サバイバー'},
    {id:'monop',name:'monoP',reading:'ものぴー',duties:[],category:'サバイバー'},
    {id:'toma',name:'Toma',reading:'とま',duties:[],category:'ハンター'},
