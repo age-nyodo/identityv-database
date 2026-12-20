@@ -11,6 +11,7 @@ const dfmTeam = {
     age:'23',birthday:'2003.5.14',bloodType:'A',mbti:'ISFP',loveMbti:'不明',
     information:[
      {label:'ファンマーク',value:'🚀'}
+     {label:'ファンアートタグ',value:'#あっぺいんと'}
     ],
     activities:[
      {period:'2023.2-2023.6',description:'JW_Appai'},
