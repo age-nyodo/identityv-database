@@ -1,5 +1,5 @@
 const dfmTeam = {
-  id:'DFM',name:'Detonation Focus Me',
+  id:'DFM',name:'DetonatioN FocusMe',
   players:[
    {
     id:'appai',name:'Appai',reading:'あっぱい',
