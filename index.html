@@ -24,12 +24,16 @@ header{
  background:#fffffff2;backdrop-filter:blur(10px);z-index:5
 }
 .brand{font-size:20px;font-weight:800;letter-spacing:.08em;color:var(--navy);cursor:pointer}
-nav{display:flex;gap:24px}
+nav{display:flex;gap:24px;align-items:center}
 nav button{
  border:0;background:none;color:#637186;font-size:11px;
  letter-spacing:.12em;font-weight:700;padding:10px 0
 }
 nav button:hover,nav button.active{color:var(--blue)}
+nav .search-nav{
+ font-size:22px;line-height:1;padding:6px 4px;
+ letter-spacing:0;color:var(--navy)
+}
 main{max-width:1120px;margin:auto;padding:58px 28px 100px}
 .hero{padding:44px 0 52px;border-bottom:1px solid var(--line)}
 .eyebrow{font-size:10px;letter-spacing:.22em;color:#8995a5;font-weight:700}
@@ -92,9 +96,12 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
 .person-name{display:block;font-size:14px;font-weight:650;letter-spacing:.02em}
 .person-reading{display:block;font-size:10px;color:#9aa5b2;margin-top:4px}
 .role{
- font-size:10px;color:#8190a2;letter-spacing:.04em;
+ font-size:10px;color:#315b89;letter-spacing:.04em;
  white-space:nowrap;margin-left:12px;padding:5px 9px;
- border-radius:2px;background:#f2f5f8
+ border:1px solid #d5e0ec;border-radius:2px;background:#edf3f9
+}
+.role.leader{
+ color:#fff;background:var(--navy);border-color:var(--navy)
 }
 
 /* チーム一覧 */
@@ -114,15 +121,9 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
 }
 .detail-head h2{margin:0;font-size:30px;letter-spacing:.04em}
 .detail-head .sub{color:#c2cfdd;font-size:12px;margin-top:7px}
-
-/* 名前・読み方・年齢・誕生日 */
 .person-heading{
- display:flex;align-items:baseline;flex-wrap:wrap;gap:12px
+ display:flex;align-items:center;flex-wrap:wrap;gap:10px
 }
-.person-meta{
- color:#c2cfdd;font-size:11px;letter-spacing:.03em
-}
-
 .detail-section{
  margin-top:18px;border:1px solid var(--line);
  border-radius:4px;padding:22px 24px;background:white
@@ -133,45 +134,62 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
 }
 .detail-section h3:after{content:"";height:1px;flex:1;background:var(--line)}
 
+/* 開閉式の情報 */
+.player-info-details{
+ margin-top:18px;border:1px solid var(--line);
+ border-radius:4px;background:#fff;overflow:hidden
+}
+.player-info-details summary{
+ list-style:none;cursor:pointer;padding:20px 24px;
+ color:var(--blue);font-size:11px;font-weight:750;letter-spacing:.15em;
+ display:flex;align-items:center;gap:12px
+}
+.player-info-details summary::-webkit-details-marker{display:none}
+.player-info-details summary:after{
+ content:"＋";margin-left:auto;color:#8292a5;font-size:17px;font-weight:400
+}
+.player-info-details[open] summary:after{content:"−"}
+.player-info-content{padding:0 24px 18px}
+.player-info-content .profile-grid{border-top:1px solid var(--line)}
+
 /* プロフィール */
-.profile-grid{
- display:flex;
- flex-direction:column
-}
+.profile-grid{display:flex;flex-direction:column}
 .profile-item{
- display:grid;
- grid-template-columns:110px minmax(0,1fr);
- align-items:center;
- gap:12px;
- padding:13px 0;
- border-bottom:1px solid #eef1f5;
- min-width:0
+ display:grid;grid-template-columns:110px minmax(0,1fr);
+ align-items:center;gap:12px;padding:13px 0;
+ border-bottom:1px solid #eef1f5;min-width:0
 }
+.profile-item:last-child{border-bottom:0}
 .profile-label{
- font-size:10px;
- color:#98a4b2;
- letter-spacing:.13em;
- margin-bottom:0
+ font-size:10px;color:#98a4b2;letter-spacing:.13em;margin-bottom:0
 }
 .profile-value{
- font-size:13px;
- color:#405168;
- line-height:1.7;
- overflow-wrap:anywhere
+ font-size:13px;color:#405168;line-height:1.7;overflow-wrap:anywhere
 }
 .profile-value a{color:var(--blue);text-decoration:none}
 .profile-value a:hover{text-decoration:underline}
 
-/* 経歴 */
+/* クリックできるタグ */
+.tag-list{display:flex;flex-wrap:wrap;gap:7px}
+.info-tag{
+ display:inline-flex;align-items:center;justify-content:center;
+ border:1px solid #d5e0ec;border-radius:2px;
+ background:#f5f8fb;color:#315b89;font-size:11px;
+ padding:6px 10px;cursor:pointer;transition:.15s
+}
+.info-tag:hover{background:#e8f0f8;border-color:#9eb3ca}
+.tag-result-list{max-width:720px;margin:20px auto 0}
+.tag-result-group{margin-bottom:28px}
+.tag-result-title{
+ color:var(--navy);font-size:14px;font-weight:700;
+ padding-bottom:12px;border-bottom:1px solid var(--line)
+}
+
+/* 大会経歴 */
 .career-list{display:flex;flex-direction:column}
 .career-item{
- display:grid;
- grid-template-columns:95px minmax(0,1fr);
- gap:12px;
- padding:7px 0;
- border:0;
- font-size:12px;
- line-height:1.7
+ display:grid;grid-template-columns:95px minmax(0,1fr);
+ gap:12px;padding:7px 0;border:0;font-size:12px;line-height:1.7
 }
 .career-period{color:#8b98a8;white-space:nowrap}
 .career-description{color:#405168;overflow-wrap:anywhere}
@@ -179,16 +197,11 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
 /* 受賞実績 */
 .award-list{display:flex;flex-direction:column}
 .award-item{
- display:grid;
- grid-template-columns:95px minmax(0,1fr);
- gap:12px;
- padding:7px 0;
- font-size:12px;
- line-height:1.7
+ display:grid;grid-template-columns:95px minmax(0,1fr);
+ gap:12px;padding:7px 0;font-size:12px;line-height:1.7
 }
 .award-period{color:#8b98a8;white-space:nowrap}
 .award-description{color:#405168;overflow-wrap:anywhere}
-
 .history-list{display:flex;flex-direction:column}
 .history-item{
  display:grid;grid-template-columns:115px 1fr;gap:15px;
@@ -198,7 +211,7 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
 .history-description{color:#405168;font-size:13px;line-height:1.7}
 .empty{padding:20px 0;color:#9aa4b1;font-size:12px}
 
-/* 試合データ・配信アーカイブ */
+/* 試合データ・配信アーカイブ・相関図 */
 .player-data-links{display:flex;flex-direction:column}
 .player-data-link{
  display:flex;align-items:center;justify-content:space-between;
@@ -207,7 +220,6 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
  background:none;border-top:0;border-left:0;border-right:0;text-align:left;width:100%
 }
 .player-data-link:hover{background:#fafbfd;color:var(--blue)}
-.player-data-link span:last-child{color:#9aa7b5;font-weight:400}
 
 /* 大会成績 */
 .sample-note{
@@ -252,15 +264,14 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
  position:absolute;transform:translate(-50%,-50%);
  display:flex;align-items:center;justify-content:center;text-align:center;
  border-radius:10px;padding:10px 13px;min-width:76px;max-width:115px;
- font-size:12px;line-height:1.4;overflow-wrap:anywhere;
+ font-size:12px;line-height:1.4;overflow-wrap:anywhere
 }
 .network-center{
  left:50%;top:50%;background:var(--navy);color:white;
  font-weight:750;min-width:100px;z-index:2
 }
 .network-person{
- background:#edf3f9;color:#24476e;border:1px solid #cbd8e6;
- z-index:2
+ background:#edf3f9;color:#24476e;border:1px solid #cbd8e6;z-index:2
 }
 .network-label{
  position:absolute;transform:translate(-50%,-50%);
@@ -294,15 +305,31 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
 .remove-button:hover{color:#b45c5c}
 .save-note{font-size:10px;color:#9aa4b1;margin-top:10px;line-height:1.7}
 
+/* 情報提供 */
+.submission-box{
+ margin-top:20px;border:1px solid var(--line);
+ padding:25px 26px;background:#fbfcfd;border-radius:4px;
+ display:flex;align-items:center;justify-content:space-between;gap:20px
+}
+.submission-text{font-size:12px;line-height:2;color:#78869a;max-width:570px}
+.submission-button{
+ display:inline-flex;align-items:center;justify-content:center;gap:18px;
+ flex-shrink:0;padding:14px 20px;border:1px solid var(--navy);
+ background:var(--navy);color:white;text-decoration:none;
+ font-size:11px;letter-spacing:.08em;transition:.18s
+}
+.submission-button:hover{background:#24466e;border-color:#24466e}
+
 .footer{
  border-top:1px solid var(--line);margin-top:70px;padding-top:20px;
- color:#a2acb8;font-size:9px;letter-spacing:.12em;display:flex;justify-content:space-between
+ color:#a2acb8;font-size:9px;letter-spacing:.12em;
+ display:flex;justify-content:space-between
 }
 
 @media(max-width:650px){
  header{padding:0 18px;height:66px}
  .brand{font-size:14px;letter-spacing:.03em}
- nav{gap:12px}
+ nav{gap:18px}
  nav button{font-size:9px}
  main{padding:35px 18px 70px}
  .tiles{grid-template-columns:1fr 1fr}
@@ -312,6 +339,8 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
  .detail-head{padding:24px 20px}
  .detail-head h2{font-size:25px}
  .detail-section{padding:19px 17px}
+ .player-info-details summary{padding:18px 17px}
+ .player-info-content{padding:0 17px 15px}
  .profile-item{grid-template-columns:95px minmax(0,1fr);gap:8px}
  .record-grid{grid-template-columns:1fr 1fr}
  .history-item{grid-template-columns:90px 1fr;gap:10px}
@@ -320,16 +349,17 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
  .network{height:330px}
  .relationship-form{grid-template-columns:1fr 1fr}
  .relationship-form button{grid-column:1/-1}
+ .submission-box{align-items:flex-start;flex-direction:column;padding:21px}
+ .submission-button{width:100%}
 }
 @media(max-width:390px){
  .brand{font-size:12px}
- nav{gap:8px}
+ nav{gap:13px}
  nav button{font-size:8px}
  .record-grid{grid-template-columns:1fr}
  .profile-item{grid-template-columns:85px minmax(0,1fr);gap:7px}
  .career-item,.award-item{grid-template-columns:78px minmax(0,1fr);gap:7px}
  .network{height:300px}
- .person-meta{font-size:10px}
 }
 </style>
 </head>
@@ -339,8 +369,7 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
  <div class="brand" onclick="go('home')">IdentityV Esports データベース</div>
  <nav>
   <button class="active" onclick="go('home',this)">HOME</button>
-  <button onclick="go('players',this)">PLAYERS</button>
-  <button onclick="go('teams',this)">TEAMS</button>
+  <button class="search-nav" aria-label="検索" title="検索" onclick="focusGlobalSearch()">⌕</button>
  </nav>
 </header>
 
@@ -355,6 +384,7 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
    <input id="globalSearch" placeholder="選手名・チーム名・キーワードで検索" oninput="globalFind(this.value)">
   </div>
  </div>
+
  <div class="sectionhead"><h2>ARCHIVE</h2><p>データベースを探す</p></div>
  <div class="tiles">
   <button class="tile" onclick="go('players')"><em>↗</em><strong>PLAYERS</strong><small>選手・コーチ・引退選手</small></button>
@@ -364,10 +394,25 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
   <button class="tile" onclick="placeholder('STREAMS / ARCHIVES')"><em>↗</em><strong>STREAMS / ARCHIVES</strong><small>配信・動画資料</small></button>
   <button class="tile" onclick="placeholder('TIMELINE')"><em>↗</em><strong>TIMELINE</strong><small>競技シーン年表</small></button>
  </div>
+
  <div class="sectionhead"><h2>ABOUT</h2><p>このデータベースについて</p></div>
  <p style="font-size:12px;line-height:2;color:#78869a;max-width:650px">
  日本の第五人格eスポーツ競技シーンに関する選手・チーム・大会などの情報を整理し、記録するアーカイブです。
  </p>
+
+ <div class="sectionhead"><h2>INFORMATION SUBMISSION</h2><p>情報提供</p></div>
+ <div class="submission-box">
+  <div class="submission-text">
+   データベースへの情報の追加・修正・訂正はこちらからお送りください。<br>
+   いただいた情報は、内容や出典を確認したうえで反映します。<br>
+   選手・チーム・大会に関する情報をお待ちしています。
+  </div>
+  <a class="submission-button"
+     href="https://forms.gle/CiHiC6CXnLJ6RUWXA"
+     target="_blank" rel="noopener noreferrer">
+   情報を提供する <span>↗</span>
+  </a>
+ </div>
 </section>
 
 <section id="players" class="view">
@@ -410,7 +455,7 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
 
 <div class="footer">
  <span>IdentityV Esports データベース</span>
- <span>PROTOTYPE 0.7</span>
+ <span>PROTOTYPE 0.8</span>
 </div>
 </main>
 
@@ -426,14 +471,15 @@ const teams=[
   players:[
    {id:'aez',name:'Aez',reading:'あえじ',duties:['IGL','救助職'],category:'サバイバー'},
    {id:'batoru',name:'batoru',reading:'ばとる',duties:['サブ救助'],category:'サバイバー'},
-   {id:'emmko',name:'Emmko',reading:'えむこ',duties:['サブ救助','チェイス'],category:'サバイバー'},
-   {id:'nameko',name:'Nameko',reading:'なめこ',duties:['粘着','チェイス'],category:'サバイバー'},
+   {id:'emmko',name:'Emmko',reading:'えむこ',duties:['サブ救助'],category:'サバイバー'},
+   {id:'nameko',name:'Nameko',reading:'なめこ',duties:['粘着'],category:'サバイバー'},
    {id:'scorpion',name:'Scorpion',reading:'すこーぴおん',duties:[],category:'サバイバー'},
    {id:'yun',name:'Yun',reading:'',duties:[],category:'ハンター'},
    {id:'yukakina',name:'yukakina',reading:'',duties:[],category:'ハンター'}
   ],
   coaches:[{id:'tai',name:'tai',reading:'',duties:[],category:'コーチ'}],
   managers:[{id:'hnzn',name:'HNZN',reading:'',duties:[],category:'マネージャー'}],
+  formerPlayers:[],
   history:[],records:[]
  },
  {
@@ -441,9 +487,12 @@ const teams=[
   players:[
    {
     id:'nyan',name:'Nyan',reading:'にゃん',
-    duties:['粘着','サブ救助','チェイス'],
+    duties:['粘着','サブ救助','解読'],
     category:'サバイバー',
-    birthday:'2001/9/28',
+    position:'サバイバー / リーダー',
+    rosterRole:'リーダー',
+    characters:['弓使い','呪術師','骨董商','オフェンス','闘牛士'],
+    birthday:'2001.9.28',
     bloodType:'B',
     mbti:'ESTP-T',
     loveMbti:'FAPO',
@@ -463,7 +512,7 @@ const teams=[
      {period:'2026.8',description:'Identity V Japan League 2026 Summer / 4位'}
     ],
     awards:[
-     {period:'2025.7',description:'最優秀サバイバー賞'}
+     {period:'2025.7',description:'Identity V Japan League 2025 Summer / 最優秀サバイバー賞'}
     ],
     streamArchive:'',
     socials:{
@@ -474,23 +523,63 @@ const teams=[
      mirrativ:'9797309'
     }
    },
-   {id:'atto',name:'Atto',reading:'あっと',duties:[],category:'サバイバー',mbti:''},
-   {id:'takakou',name:'Takakou',reading:'たかこう',duties:[],category:'サバイバー',mbti:''},
-   {id:'zuter',name:'zuter',reading:'ずーたー',duties:[],category:'サバイバー',mbti:''},
-   {id:'monop',name:'monoP',reading:'ものぴー',duties:[],category:'サバイバー',mbti:''}
+   {
+    id:'atto',name:'Atto',reading:'あっと',
+    duties:['サブ救助','解読'],
+    category:'サバイバー',
+    characters:['占い師','探鉱者','幸運児','幻灯師','泣きピエロ','マイムアーティスト'],
+    birthday:'2002.9.30',
+    bloodType:'A',
+    mbti:'ISTJ',
+    loveMbti:'不明',
+    career:[
+     {period:'2023.5',description:'Call of Abyss Ⅵ / ベスト12'},
+     {period:'2023.7',description:'Identity V Japan League 2023 Summer / 6位'},
+     {period:'2023.12',description:'Identity V Japan League 2023 Fall / 7位'},
+     {period:'2024.5',description:'Call of Abyss Ⅶ / ベスト8'},
+     {period:'2024.7',description:'Identity V Japan League 2024 Summer / 5位'},
+     {period:'2024.12',description:'Identity V Japan League 2024 Fall / 優勝'},
+     {period:'2025.5',description:'Call of Abyss Ⅷ / 3位'},
+     {period:'2025.7',description:'Identity V Japan League 2025 Summer / 3位'},
+     {period:'2025.12',description:'Identity V Japan League 2025 fall / 3位'},
+     {period:'2026.5',description:'Call of the Abyss Ⅸ / ベスト8'},
+     {period:'2026.8',description:'Identity V Japan League 2026 Summer / 4位'}
+    ],
+    awards:[],
+    streamArchive:'',
+    socials:{
+     x:'https://x.com/_yuker_?s=11',
+     xSub:'https://x.com/atto___sub?s=11',
+     youtube:'https://youtube.com/channel/UC4OZUpnuzQ5uj-_4hshnwEQ?si=9V-U80MQnbJRQuY2'
+    }
+   },
+   {id:'takakou',name:'Takakou',reading:'たかこう',duties:[],category:'サバイバー'},
+   {id:'zuter',name:'zuter',reading:'ずーたー',duties:[],category:'サバイバー'},
+   {id:'monop',name:'monoP',reading:'ものぴー',duties:[],category:'サバイバー'},
+   {id:'toma',name:'Toma',reading:'とま',duties:[],category:'ハンター'},
+   {id:'kakiri',name:'Kakiri',reading:'かきり',duties:[],category:'ハンター'}
   ],
-  coaches:[],managers:[],history:[],records:[]
+  coaches:[
+   {id:'toki',name:'Toki',reading:'とき',duties:[],category:'コーチ'}
+  ],
+  managers:[
+   {id:'lim',name:'Lim',reading:'りむ',duties:[],category:'マネージャー'}
+  ],
+  formerPlayers:[
+   {id:'tuna',name:'TuNa',reading:'',duties:[],category:'サバイバー'},
+   {id:'takoyaki',name:'Takoyaki',reading:'',duties:[],category:'サバイバー'}
+  ],
+  history:[],records:[]
  },
- {id:'DFM',name:'Detonation FocusMe',players:[],coaches:[],managers:[],history:[],records:[]},
- {id:'FL',name:'FENNEL',players:[],coaches:[],managers:[],history:[],records:[]},
- {id:'QTD',name:'QT DIG',players:[],coaches:[],managers:[],history:[],records:[]},
- {id:'RC',name:'REJECT',players:[],coaches:[],managers:[],history:[],records:[]},
- {id:'SZ',name:'SCARZ',players:[],coaches:[],managers:[],history:[],records:[]},
- {id:'ZETA',name:'ZETA DIVISION',players:[],coaches:[],managers:[],history:[],records:[]}
+ {id:'DFM',name:'Detonation FocusMe',players:[],coaches:[],managers:[],formerPlayers:[],history:[],records:[]},
+ {id:'FL',name:'FENNEL',players:[],coaches:[],managers:[],formerPlayers:[],history:[],records:[]},
+ {id:'QTD',name:'QT DIG',players:[],coaches:[],managers:[],formerPlayers:[],history:[],records:[]},
+ {id:'RC',name:'REJECT',players:[],coaches:[],managers:[],formerPlayers:[],history:[],records:[]},
+ {id:'SZ',name:'SCARZ',players:[],coaches:[],managers:[],formerPlayers:[],history:[],records:[]},
+ {id:'ZETA',name:'ZETA DIVISION',players:[],coaches:[],managers:[],formerPlayers:[],history:[],records:[]}
 ];
 
 const retired=[];
-
 
 /* =====================================
    ページ管理
@@ -520,6 +609,13 @@ function go(id,btn){
  if(id==='relationships')renderRelationshipPlayers();
 }
 
+function focusGlobalSearch(){
+ go('home');
+ const search=document.getElementById('globalSearch');
+ search.focus();
+ search.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
 function goBackFromPerson(){
  if(personReturnContext==='team'&&personReturnTeamId){
   showTeam(personReturnTeamId);
@@ -527,7 +623,6 @@ function goBackFromPerson(){
   go('players');
  }
 }
-
 
 /* =====================================
    共通処理
@@ -540,13 +635,13 @@ function escapeHTML(value){
 }
 
 function getAllPeople(team){
- return [...team.players,...team.coaches,...team.managers];
+ return [...team.players,...team.coaches,...team.managers,...(team.formerPlayers||[])];
 }
 
 function findPerson(id){
  for(const team of teams){
-  for(const type of ['players','coaches','managers']){
-   const person=team[type].find(p=>p.id===id);
+  for(const type of ['players','coaches','managers','formerPlayers']){
+   const person=(team[type]||[]).find(p=>p.id===id);
    if(person)return {person,team,type};
   }
  }
@@ -556,28 +651,25 @@ function findPerson(id){
 }
 
 function getAllRegisteredPeople(){
- return [
-  ...teams.flatMap(t=>getAllPeople(t)),
-  ...retired
- ];
+ return [...teams.flatMap(t=>getAllPeople(t)),...retired];
 }
 
 function personSearchText(person){
  return [
-  person.name,person.reading,person.category,
-  ...(person.duties||[])
+  person.name,person.reading,person.category,person.position,
+  ...(person.duties||[]),...(person.characters||[])
  ].join(' ').toLowerCase();
 }
 
 function calculateAge(birthday){
  if(!birthday)return '未登録';
- const match=String(birthday).match(/^(\d{4})[/-](\d{1,2})[/-](\d{1,2})$/);
+ const match=String(birthday).match(/^(\d{4})[./-](\d{1,2})[./-](\d{1,2})$/);
  if(!match)return '未登録';
  const year=Number(match[1]),month=Number(match[2]),day=Number(match[3]);
  const today=new Date();
  let age=today.getFullYear()-year;
  if(today<new Date(today.getFullYear(),month-1,day))age--;
- return age>=0?age+'歳':'未登録';
+ return age>=0?String(age):'未登録';
 }
 
 function safeUrl(url){
@@ -590,17 +682,80 @@ function safeUrl(url){
 }
 
 function personButton(person,returnContext='players',teamId=''){
+ const roles=person.rosterRole
+  ?[person.rosterRole,person.category].filter(Boolean)
+  :[person.category].filter(Boolean);
+
  return `
   <div class="person">
    <button onclick="showPerson('${escapeHTML(person.id)}','${returnContext}','${escapeHTML(teamId)}')">
     <span class="person-name">${escapeHTML(person.name)}</span>
     ${person.reading?`<span class="person-reading">${escapeHTML(person.reading)}</span>`:''}
    </button>
-   <span class="role">${escapeHTML(person.category||'')}</span>
+   <span style="display:flex;align-items:center;gap:6px">
+    ${roles.map(role=>`<span class="${role==='リーダー'?'role leader':'role'}">${escapeHTML(role)}</span>`).join('')}
+   </span>
   </div>
  `;
 }
 
+/* =====================================
+   タグ検索
+   ===================================== */
+
+function showTagResults(type,value){
+ const people=getAllRegisteredPeople()
+  .filter(person=>{
+   if(type==='duty')return (person.duties||[]).includes(value);
+   if(type==='character')return (person.characters||[]).includes(value);
+   return false;
+  })
+  .sort((a,b)=>a.name.localeCompare(b.name));
+
+ const grouped={};
+
+ people.forEach(person=>{
+  const result=findPerson(person.id);
+  const teamName=result?.team?.id||'その他';
+  if(!grouped[teamName])grouped[teamName]=[];
+  grouped[teamName].push(person);
+ });
+
+ let html='';
+
+ if(!people.length){
+  html='<div class="empty">該当する選手はまだ登録されていません。</div>';
+ }else{
+  html=Object.keys(grouped).sort((a,b)=>a.localeCompare(b))
+   .map(teamName=>`
+    <div class="tag-result-group">
+     <div class="tag-result-title">${escapeHTML(teamName)}</div>
+     <div class="names">
+      ${grouped[teamName].map(person=>{
+       const result=findPerson(person.id);
+       return personButton(person,result?.team?'team':'players',result?.team?.id||'');
+      }).join('')}
+     </div>
+    </div>
+   `).join('');
+ }
+
+ document.getElementById('detailBack').setAttribute('onclick','goBackFromPerson()');
+ document.getElementById('detailContent').innerHTML=`
+  <div class="detail-shell">
+   <div class="detail-head">
+    <div class="eyebrow">PLAYER TAG SEARCH</div>
+    <h2>${escapeHTML(value)}</h2>
+    <div class="sub">${type==='duty'?'ポジション':'得意キャラクター'}で選手を検索</div>
+   </div>
+   <section class="detail-section">
+    <h3>PLAYERS</h3>
+    <div class="tag-result-list">${html}</div>
+   </section>
+  </div>
+ `;
+ go('detail');
+}
 
 /* =====================================
    PLAYERS
@@ -653,7 +808,6 @@ function renderPlayers(){
  document.getElementById('playerCount').textContent=count+' RECORDS';
 }
 
-
 /* =====================================
    TEAMS
    ===================================== */
@@ -675,7 +829,7 @@ function showTeam(id){
 
  function memberList(list){
   return list.length
-   ?`<div class="names">${list.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(p=>personButton(p,'team',t.id)).join('')}</div>`
+   ?`<div class="names">${list.map(p=>personButton(p,'team',t.id)).join('')}</div>`
    :'<div class="empty">未登録</div>';
  }
 
@@ -691,9 +845,27 @@ function showTeam(id){
     <h2>${escapeHTML(t.id)}</h2>
     <div class="sub">${escapeHTML(t.name)}</div>
    </div>
-   <section class="detail-section"><h3>ROSTER</h3>${memberList(t.players)}</section>
-   <section class="detail-section"><h3>COACHES</h3>${memberList(t.coaches)}</section>
-   <section class="detail-section"><h3>MANAGERS</h3>${memberList(t.managers)}</section>
+
+   <section class="detail-section">
+    <h3>ROSTER</h3>
+    ${memberList(t.players)}
+   </section>
+
+   <section class="detail-section">
+    <h3>COACH</h3>
+    ${memberList(t.coaches)}
+   </section>
+
+   <section class="detail-section">
+    <h3>MANAGER</h3>
+    ${memberList(t.managers)}
+   </section>
+
+   <section class="detail-section">
+    <h3>過去所属選手一覧</h3>
+    ${memberList(t.formerPlayers||[])}
+   </section>
+
    <section class="detail-section">
     <h3>HISTORY / RECORDS</h3>
     ${history.length?history.map(h=>`
@@ -707,7 +879,6 @@ function showTeam(id){
  `;
  go('detail');
 }
-
 
 /* =====================================
    SNSロゴ
@@ -729,10 +900,7 @@ function socialRow(label,key,url){
  const safe=safeUrl(actualUrl);
  if(!safe)return '';
  return `
-  <a class="social-link"
-     href="${escapeHTML(safe)}"
-     target="_blank"
-     rel="noopener noreferrer"
+  <a class="social-link" href="${escapeHTML(safe)}" target="_blank" rel="noopener noreferrer"
      onclick="window.open(this.href,'_blank','noopener,noreferrer');return false;">
    <span class="social-icon">${socialIcons[key]||''}</span>
    <span style="min-width:0;flex:1">
@@ -744,17 +912,13 @@ function socialRow(label,key,url){
  `;
 }
 
-
 /* =====================================
-   経歴・受賞実績
+   大会経歴・受賞実績
    ===================================== */
 
 function renderCareer(person){
  const career=person.career||[];
-
- if(!career.length){
-  return '<div class="empty">経歴はまだ登録されていません。</div>';
- }
+ if(!career.length)return '<div class="empty">大会経歴はまだ登録されていません。</div>';
 
  return career.map(item=>`
   <div class="career-item">
@@ -766,10 +930,7 @@ function renderCareer(person){
 
 function renderAwards(person){
  const awards=person.awards||[];
-
- if(!awards.length){
-  return '<div class="empty">受賞実績はまだ登録されていません。</div>';
- }
+ if(!awards.length)return '<div class="empty">受賞実績はまだ登録されていません。</div>';
 
  return awards.map(item=>`
   <div class="award-item">
@@ -779,6 +940,28 @@ function renderAwards(person){
  `).join('');
 }
 
+/* =====================================
+   個別情報
+   ===================================== */
+
+function renderInformation(person){
+ const information=person.information||[];
+
+ if(!information.length){
+  return '<div class="empty">情報は未登録です。</div>';
+ }
+
+ return `
+  <div class="profile-grid">
+   ${information.map(item=>`
+    <div class="profile-item">
+     <div class="profile-label">${escapeHTML(item.label||'')}</div>
+     <div class="profile-value">${escapeHTML(item.value||'')}</div>
+    </div>
+   `).join('')}
+  </div>
+ `;
+}
 
 /* =====================================
    試合データ・配信アーカイブ
@@ -810,7 +993,6 @@ function showPlayerArchive(id){
  if(!result)return;
 
  const archiveUrl=safeUrl(result.person.streamArchive||'');
-
  if(archiveUrl){
   window.open(archiveUrl,'_blank','noopener,noreferrer');
   return;
@@ -833,7 +1015,6 @@ function showPlayerArchive(id){
  go('detail');
 }
 
-
 /* =====================================
    個人紹介ページ
    ===================================== */
@@ -850,20 +1031,34 @@ function showPerson(id,returnContext='players',teamId=''){
  const category=
   type==='coaches'?'コーチ':
   type==='managers'?'マネージャー':
+  type==='formerPlayers'?'過去所属選手':
   type==='retired'?'引退選手':
   person.category||'選手';
 
  const duties=person.duties||[];
+ const characters=person.characters||[];
 
  const teamName=team
   ?`<a href="#" onclick="showTeam('${escapeHTML(team.id)}');return false">${escapeHTML(team.id)}</a>`
   :'未登録';
 
- const positionValue=
-  `${person.category||category}${duties.length?' / '+duties.map(escapeHTML).join('・'):''}`;
+ const dutyTags=duties.length
+  ?duties.map(duty=>`
+    <button class="info-tag" onclick="showTagResults('duty','${escapeHTML(duty)}')">
+     ${escapeHTML(duty)}
+    </button>
+   `).join('')
+  :'<span>未登録</span>';
+
+ const characterTags=characters.length
+  ?characters.map(character=>`
+    <button class="info-tag" onclick="showTagResults('character','${escapeHTML(character)}')">
+     ${escapeHTML(character)}
+    </button>
+   `).join('')
+  :'<span>未登録</span>';
 
  const socials=person.socials||{};
-
  const socialHTML=[
   socialRow('X','x',socials.x),
   socialRow('X sub','x',socials.xSub),
@@ -873,26 +1068,21 @@ function showPerson(id,returnContext='players',teamId=''){
  ].filter(Boolean).join('');
 
  const reading=person.reading||'読み方未登録';
- const age=person.birthday?calculateAge(person.birthday):'';
- const birthday=person.birthday||'';
-
- const readingMeta=[
-  reading,
-  age,
-  birthday
- ].filter(Boolean).join(' / ');
+ const position=person.position||person.category||category;
 
  document.getElementById('detailBack').setAttribute('onclick','goBackFromPerson()');
 
  document.getElementById('detailContent').innerHTML=`
   <div class="detail-shell">
    <div class="detail-head">
-    <h2>${escapeHTML(person.name)}</h2>
-    <div class="sub">${escapeHTML(readingMeta)}</div>
+    <div class="person-heading">
+     <h2>${escapeHTML(person.name)}</h2>
+    </div>
+    <div class="sub">${escapeHTML(reading)}</div>
    </div>
 
    <section class="detail-section">
-    <h3>PROFILE</h3>
+    <h3>プロフィール</h3>
     <div class="profile-grid">
      <div class="profile-item">
       <div class="profile-label">TEAM</div>
@@ -901,7 +1091,31 @@ function showPerson(id,returnContext='players',teamId=''){
 
      <div class="profile-item">
       <div class="profile-label">POSITION</div>
-      <div class="profile-value">${positionValue}</div>
+      <div class="profile-value">${escapeHTML(position)}</div>
+     </div>
+
+     <div class="profile-item">
+      <div class="profile-label">DUTIES</div>
+      <div class="profile-value">
+       <div class="tag-list">${dutyTags}</div>
+      </div>
+     </div>
+
+     <div class="profile-item">
+      <div class="profile-label">CHARACTERS</div>
+      <div class="profile-value">
+       <div class="tag-list">${characterTags}</div>
+      </div>
+     </div>
+
+     <div class="profile-item">
+      <div class="profile-label">AGE</div>
+      <div class="profile-value">${escapeHTML(person.birthday?calculateAge(person.birthday):'未登録')}</div>
+     </div>
+
+     <div class="profile-item">
+      <div class="profile-label">BIRTHDAY</div>
+      <div class="profile-value">${escapeHTML(person.birthday||'未登録')}</div>
      </div>
 
      <div class="profile-item">
@@ -918,8 +1132,15 @@ function showPerson(id,returnContext='players',teamId=''){
     </div>
    </section>
 
+   <details class="player-info-details">
+    <summary>情報</summary>
+    <div class="player-info-content">
+     ${renderInformation(person)}
+    </div>
+   </details>
+
    <section class="detail-section">
-    <h3>経歴</h3>
+    <h3>大会経歴</h3>
     <div class="career-list">${renderCareer(person)}</div>
    </section>
 
@@ -937,6 +1158,9 @@ function showPerson(id,returnContext='players',teamId=''){
      <button class="player-data-link" onclick="showPlayerArchive('${escapeHTML(person.id)}')">
       <span>配信アーカイブ</span><span>↗</span>
      </button>
+     <button class="player-data-link" onclick="showRelationship('${escapeHTML(person.id)}')">
+      <span>相関図</span><span>↗</span>
+     </button>
     </div>
    </section>
 
@@ -952,24 +1176,9 @@ function showPerson(id,returnContext='players',teamId=''){
  go('detail');
 }
 
-
 /* =====================================
    相関図データ・保存
    ===================================== */
-
-/*
- relationshipsの初期データを登録する場合は、次の形式で追加。
-
- {personId:'atto',label:'仲が良い'}
-
- 例：
- Nyanのデータに relationships:[
-  {personId:'atto',label:'仲が良い'},
-  {personId:'takakou',label:'チームメイト'}
- ] を追加する。
-
- 画面から追加した関係性はブラウザ内に保存される。
-*/
 
 const RELATIONSHIP_STORAGE_KEY='iv_esports_relationships_v1';
 
@@ -1010,7 +1219,7 @@ function renderRelationshipPlayers(){
         <span class="person-name">${escapeHTML(p.name)}</span>
         ${p.reading?`<span class="person-reading">${escapeHTML(p.reading)}</span>`:''}
        </button>
-       <span class="role">${escapeHTML(p.category||'選手')}</span>
+       ${p.category?`<span class="role">${escapeHTML(p.category)}</span>`:''}
       </div>
      `).join('')}</div>`
    :'<div class="empty">選手がまだ登録されていません。</div>';
@@ -1079,7 +1288,6 @@ function showRelationship(id){
    <section class="detail-section">
     <h3>RELATIONSHIP MAP</h3>
     <p class="relationship-intro">中央の選手を中心に、関係のある選手を表示しています。周囲の選手を押すと、その選手の相関図に移動します。</p>
-
     <div class="network">
      <svg viewBox="0 0 600 360" preserveAspectRatio="none">
       ${lineHTML}
@@ -1088,7 +1296,6 @@ function showRelationship(id){
      ${nodeHTML}
      ${labelHTML}
     </div>
-
     ${count===0?'<div class="empty">まだ関係性が登録されていません。</div>':''}
    </section>
 
@@ -1131,7 +1338,6 @@ function addRelationship(personId){
   alert('関係する選手を選択してください。');
   return;
  }
-
  if(!label){
   alert('関係性を入力してください。');
   return;
@@ -1145,11 +1351,7 @@ function addRelationship(personId){
   relationshipData[personId]=getRelationships(person.person).slice();
  }
 
- relationshipData[personId].push({
-  personId:targetId,
-  label:label
- });
-
+ relationshipData[personId].push({personId:targetId,label:label});
  saveRelationshipData();
  showRelationship(personId);
 }
@@ -1167,7 +1369,6 @@ function removeRelationship(personId,index){
  showRelationship(personId);
 }
 
-
 /* =====================================
    ARCHIVE
    ===================================== */
@@ -1176,7 +1377,6 @@ function placeholder(title){
  document.getElementById('placeholderTitle').textContent=title;
  go('placeholder');
 }
-
 
 /* =====================================
    検索
@@ -1193,7 +1393,6 @@ function globalFind(value){
  renderPlayers();
  window.scrollTo(0,0);
 }
-
 
 /* =====================================
    初期設定
