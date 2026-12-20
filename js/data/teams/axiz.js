@@ -8,7 +8,7 @@ const axizTeam = {
     position:'サバイバー',
     rosterRole:'リーダー',
     characters:['弓使い','呪術師','骨董商','闘牛士','空軍','オフェンス'],
-    birthday:'2001.9.28',bloodType:'B',mbti:'ESTP-T',loveMbti:'FAPO',
+    age:25,birthday:'2001.9.28',bloodType:'B',mbti:'ESTP-T',
     information:[
      {label:'ファンマーク',value:'😼'},
      {label:'ファンアートタグ',value:'#にゃーと'}
@@ -57,7 +57,7 @@ const axizTeam = {
     duties:['司令塔','オールラウンダー'],
     category:'サバイバー',
     characters:['占い師','探鉱者','幸運児','幻灯師','泣きピエロ','マイムアーティスト'],
-    birthday:'2002.9.30',bloodType:'A',mbti:'ISTJ',loveMbti:'不明',
+    age:24,birthday:'2002.9.30',bloodType:'A',mbti:'ISTJ',
     information:[
      {label:'ファンマーク',value:'👑'},
      {label:'ファンアートタグ',value:'#あっとのあーと'}
@@ -103,7 +103,7 @@ const axizTeam = {
     duties:['救助','サブ救助'],
     category:'サバイバー',
     characters:['墓守','一等航海士','機械技師','空軍','傭兵'],
-    birthday:'2001.12.17',bloodType:'B',mbti:'ISFP',loveMbti:'不明',
+    age:25,birthday:'2001.12.17',bloodType:'B',mbti:'ISFP',
     information:[
      {label:'ファンマーク',value:'🥦'},
      {label:'ファンアートタグ',value:'#たかこうを描こう'}
@@ -174,10 +174,60 @@ const axizTeam = {
      youtube:'https://youtube.com/channel/UC4OZUpnuzQ5uj-_4hshnwEQ?si=9V-U80MQnbJRQuY2'
     }
    },
-
-   {id:'monop',name:'monoP',reading:'ものぴー',duties:[],category:'サバイバー'},
-   {id:'toma',name:'Toma',reading:'とま',duties:[],category:'ハンター'},
-   {id:'kakiri',name:'Kakiri',reading:'かきり',duties:[],category:'ハンター'}
+   {
+    id:'monop',name:'monoP',reading:'ものぴー',
+    duties:['サブ救助','救助'],
+    category:'サバイバー',
+    characters:['オフェンス','航空エンジニア'],
+    age:'23',birthday:'2003.11.7',bloodType:'B',mbti:'INFP-A',
+    information:[
+     {label:'ファンマーク',value:'🕶'},
+     {label:'ファンアートタグ',value:'#ものぺりあーと'}
+    ],
+    activities:[
+     {period:'2021.9-2022.5',description:'CC_monoP'},
+     {period:'2022.5-2023.6',description:'Dawn_monoP'},
+     {period:'2023.7-2024.5',description:'FL_MonoP'},
+     {period:'2024.5-2025.5',description:'RC_monoP'},
+     {period:'2025.5-現在',description:'AXIZ_monoP'}
+    ],
+    career:[
+     {period:'2025.7',description:'Identity V Japan League 2025 Summer / 3位'},
+     {period:'2025.12',description:'Identity V Japan League 2025 fall / 3位'},
+     {period:'2026.5',description:'Call of the Abyss Ⅸ / ベスト8'},
+     {period:'2026.8',description:'Identity V Japan League 2026 Summer / 4位'}
+    ],
+    awards:[],streamArchive:'',
+    socials:{
+     x:'https://x.com/_yuker_?s=11',
+     xSub:'https://x.com/atto___sub?s=11',
+     youtube:'https://youtube.com/channel/UC4OZUpnuzQ5uj-_4hshnwEQ?si=9V-U80MQnbJRQuY2'
+    }
+   },
+   {
+    id:'toma',name:'Toma',reading:'とま',
+    duties:['前半'],
+    category:'ハンター',
+    characters:['歯医者','女王蜂'],
+    age:'不明',birthday:'不明',bloodType:'不明',mbti:'不明',
+    information:[
+     {label:'ファンマーク',value:'🍅'},
+     {label:'ファンアートタグ',value:'#とまーと'}
+    ],
+    activities:[
+     {period:'2026.10-現在',description:'AXIZ_Toma'}
+    ],
+    career:[
+    ],
+    awards:[],streamArchive:'',
+    socials:{
+     x:'https://x.com/_yuker_?s=11',
+     xSub:'https://x.com/atto___sub?s=11',
+     youtube:'https://youtube.com/channel/UC4OZUpnuzQ5uj-_4hshnwEQ?si=9V-U80MQnbJRQuY2'
+    }
+   },
+   {
+    id:'kakiri',name:'Kakiri',reading:'かきり',duties:[],category:'ハンター'}
   ],
   coaches:[{id:'toki',name:'Toki',reading:'とき',duties:[],category:'コーチ'}],
   managers:[{id:'lim',name:'Lim',reading:'りむ',duties:[],category:'マネージャー'}],
