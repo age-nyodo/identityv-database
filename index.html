@@ -23,8 +23,7 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
 .teamlist{border-top:1px solid var(--line)}.teamrow{display:flex;align-items:baseline;gap:15px;padding:19px 5px;border-bottom:1px solid var(--line);width:100%;background:white;border-left:0;border-right:0;border-top:0;text-align:left}.teamrow:hover{background:#fafbfd}.abbr{font-size:14px;letter-spacing:.03em;font-weight:700;color:var(--navy);min-width:0}.fullname{display:none}.arrow{margin-left:auto;color:#aab4c0}
 .detail{border:1px solid var(--line);padding:26px;margin-top:24px}.detail h2{margin:0;color:var(--navy);letter-spacing:.08em}.detail .sub{color:#97a2b0;font-size:11px;margin-top:6px}.detail h3{font-size:11px;letter-spacing:.13em;color:#7e8b9b;margin:24px 0 8px}.detail p{font-size:13px;color:#526176;line-height:1.8}
 .footer{border-top:1px solid var(--line);margin-top:70px;padding-top:20px;color:#a2acb8;font-size:9px;letter-spacing:.12em;display:flex;justify-content:space-between}
-.empty{padding:35px 0;color:#9aa4b1;font-size:12px}.addbutton{border:1px solid #cbd5e1;background:#fff;color:var(--navy);padding:10px 14px;border-radius:3px;font-size:12px}.addbutton:hover{background:#f5f7fa}.cancelbutton{border:0;background:none;color:#8491a2;padding:10px 14px;font-size:12px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.formgrid label{font-size:11px;color:#748196}.formgrid input{display:block;width:100%;margin-top:7px;padding:11px;border:1px solid var(--line);border-radius:3px}.formactions{display:flex;gap:8px;margin-top:16px}
-@media(max-width:650px){.formgrid{grid-template-columns:1fr}header{padding:0 18px;height:66px}nav{gap:12px}nav button{font-size:9px}main{padding:35px 18px 70px}.tiles{grid-template-columns:1fr 1fr}.names{grid-template-columns:1fr}.hero{padding:25px 0 36px}.page-title h1{font-size:25px}.fullname{font-size:10px}.sectionhead{margin-top:32px}}
+.empty{padding:35px 0;color:#9aa4b1;font-size:12px}@media(max-width:650px){header{padding:0 18px;height:66px}nav{gap:12px}nav button{font-size:9px}main{padding:35px 18px 70px}.tiles{grid-template-columns:1fr 1fr}.names{grid-template-columns:1fr}.hero{padding:25px 0 36px}.page-title h1{font-size:25px}.fullname{font-size:10px}.sectionhead{margin-top:32px}}
 </style>
 </head>
 <body>
@@ -62,9 +61,6 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
 <section id="teams" class="view">
  <button class="back" onclick="go('home')">← HOME</button>
  <div class="page-title"><div><h1>TEAMS</h1><p>チーム一覧</p></div><p>NAME A—Z</p></div>
- <div class="searchwrap" style="margin:22px 0"><span>⌕</span><input id="teamSearch" placeholder="チーム名で検索" oninput="renderTeams()"></div>
- <div style="display:flex;justify-content:flex-end;margin:0 0 14px"><button class="addbutton" onclick="openAddTeam()">＋ チームを追加</button></div>
- <div id="addTeamPanel" class="detail" style="display:none;margin:0 0 22px"><h2>チームを追加</h2><div class="formgrid"><label>チーム名<input id="newTeamName" placeholder="例：ABC"></label><label>正式名称<input id="newTeamFull" placeholder="例：ABC Gaming"></label></div><div class="formactions"><button class="addbutton" onclick="addTeam()">追加する</button><button class="cancelbutton" onclick="closeAddTeam()">キャンセル</button></div><p id="addTeamMessage" class="sub"></p></div>
  <div class="teamlist" id="teamList"></div>
 </section>
 <section id="detail" class="view">
@@ -73,18 +69,20 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
 <section id="placeholder" class="view">
  <button class="back" onclick="go('home')">← HOME</button><div class="page-title"><div><h1 id="placeholderTitle">ARCHIVE</h1><p>COMING SOON</p></div></div><p class="empty">このセクションは今後追加予定です。</p>
 </section>
-<div class="footer"><span>IdentityV Esports データベース</span><span>PROTOTYPE 0.2</span></div>
+<div class="footer"><span>IdentityV Esports データベース</span><span>PROTOTYPE 0.3</span></div>
 </main>
 <script>
+// チーム情報の編集はサイト編集者がGitHub上でこのデータを変更してください。
+// 選手を追加する例：players:['選手名1','選手名2'] / コーチを追加する例：coaches:['コーチ名']
 const teams=[
- {id:'AWG',name:'Arneb with WoG',players:['A player','B player'],coaches:['A coach']},
- {id:'AXIZ',name:'AXIZ WAVE',players:['C player','D player'],coaches:[]},
- {id:'DFM',name:'Detonation FocusMe',players:['E player','F player'],coaches:['B coach']},
- {id:'FL',name:'FENNEL',players:['G player'],coaches:[]},
- {id:'QTD',name:'QT DIG',players:['H player','I player'],coaches:[]},
- {id:'RC',name:'REJECT',players:['J player','K player'],coaches:['C coach']},
- {id:'SZ',name:'SCARZ',players:['L player','M player'],coaches:[]},
- {id:'ZETA',name:'ZETA DIVISION',players:['N player','O player'],coaches:['D coach']}
+ {id:'AWG',name:'Arneb with WoG',players:[],coaches:[]},
+ {id:'AXIZ',name:'AXIZ WAVE',players:[],coaches:[]},
+ {id:'DFM',name:'Detonation FocusMe',players:[],coaches:[]},
+ {id:'FL',name:'FENNEL',players:[],coaches:[]},
+ {id:'QTD',name:'QT DIG',players:[],coaches:[]},
+ {id:'RC',name:'REJECT',players:[],coaches:[]},
+ {id:'SZ',name:'SCARZ',players:[],coaches:[]},
+ {id:'ZETA',name:'ZETA DIVISION',players:[],coaches:[]}
 ];
 const retired=['Retired player A','Retired player B','Retired player C','Retired player D'];
 let currentTab='active',lastPage='players';
@@ -105,26 +103,16 @@ function renderPlayers(){
  }
  document.getElementById('playerList').innerHTML=html;document.getElementById('playerCount').textContent=count+' RECORDS';
 }
-function renderTeams(){const q=(document.getElementById('teamSearch').value||'').toLowerCase();document.getElementById('teamList').innerHTML=teams.filter(t=>(t.id+' '+t.name).toLowerCase().includes(q)).map(t=>`<button class="teamrow" onclick="showTeam('${t.id}')"><span class="abbr">${t.id}</span><span class="arrow">›</span></button>`).join('')||'<div class="empty">該当するチームはありません。</div>'}
-function openAddTeam(){document.getElementById('addTeamPanel').style.display='block';document.getElementById('newTeamName').focus()}
-function closeAddTeam(){document.getElementById('addTeamPanel').style.display='none';document.getElementById('addTeamMessage').textContent=''}
-function addTeam(){
- const id=document.getElementById('newTeamName').value.trim().toUpperCase();
- const name=document.getElementById('newTeamFull').value.trim();
- const msg=document.getElementById('addTeamMessage');
- if(!id){msg.textContent='チーム名を入力してください。';return}
- if(teams.some(t=>t.id.toLowerCase()===id.toLowerCase())){msg.textContent='同じチーム名がすでにあります。';return}
- teams.push({id,name:name||id,players:[],coaches:[]});
- teams.sort((a,b)=>a.id.localeCompare(b.id));
- document.getElementById('newTeamName').value='';document.getElementById('newTeamFull').value='';
- closeAddTeam();renderTeams();renderPlayers();
- document.getElementById('teamFilter').innerHTML='<option value="">すべてのチーム</option>'+teams.map(t=>`<option value="${t.id}">${t.id}</option>`).join('');
- alert('チームを追加しました。この試作品を開いている間、一覧に表示されます。');
+function renderTeams(){document.getElementById('teamList').innerHTML=[...teams].sort((a,b)=>a.id.localeCompare(b.id)).map(t=>`<button class="teamrow" onclick="showTeam('${t.id}')"><span class="abbr">${t.id}</span><span class="arrow">›</span></button>`).join('')}
+function showTeam(id){
+ const t=teams.find(x=>x.id===id);lastPage='teams';
+ const roster=t.players.length?t.players.map(n=>`<div class="person"><button onclick="showPerson('${n}','PLAYER')">${n}</button><span class="role">PLAYER</span></div>`).join(''):'<p>所属選手はまだ登録されていません。</p>';
+ const coaches=t.coaches.length?t.coaches.map(n=>`<div class="person"><button onclick="showPerson('${n}','COACH')">${n}</button><span class="role">COACH</span></div>`).join(''):'<p>コーチはまだ登録されていません。</p>';
+ document.getElementById('detailContent').innerHTML=`<div class="detail"><h2>${t.id}</h2><div class="sub">${t.name}</div><h3>ROSTER</h3><div class="names">${roster}</div><h3>COACHES</h3><div class="names">${coaches}</div><h3>HISTORY / RECORDS</h3><p>チームの歴史・過去のロスター・大会成績などを掲載する予定です。</p></div>`;go('detail')
 }
-function showTeam(id){const t=teams.find(x=>x.id===id);lastPage='teams';document.getElementById('detailContent').innerHTML=`<div class="detail"><h2>${t.id}</h2><div class="sub">${t.name}</div><h3>ROSTER</h3><p>${t.players.join('　／　')||'—'}</p><h3>COACHES</h3><p>${t.coaches.join('　／　')||'—'}</p><h3>HISTORY / RECORDS</h3><p>チームの歴史・過去のロスター・大会成績などを掲載する予定です。</p></div>`;go('detail')}
 function showPerson(name,role){lastPage='players';document.getElementById('detailContent').innerHTML=`<div class="detail"><h2>${name}</h2><div class="sub">${role}</div><h3>PROFILE</h3><p>選手の基本情報・別名・活動状況などを掲載する予定です。</p><h3>TEAM HISTORY</h3><p>所属チーム・所属期間を掲載する予定です。</p><h3>COMPETITIVE RECORD</h3><p>大会出場履歴・戦績を掲載する予定です。</p><h3>RELATED ARCHIVES</h3><p>配信・動画・SNS投稿などを掲載する予定です。</p></div>`;go('detail')}
 function placeholder(title){document.getElementById('placeholderTitle').textContent=title;go('placeholder')}
-function globalFind(value){if(!value)return;go('players');document.getElementById('globalSearch').value=value;renderPlayers();document.getElementById('teamSearch').value=value;renderTeams()}
+function globalFind(value){if(!value)return;go('players');document.getElementById('globalSearch').value=value;renderPlayers()}
 document.getElementById('teamFilter').innerHTML='<option value="">すべてのチーム</option>'+teams.map(t=>`<option value="${t.id}">${t.id}</option>`).join('');
 renderPlayers();renderTeams();
 </script>
