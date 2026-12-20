@@ -1,600 +1,781 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IdentityV Esports データベース</title>
 <style>
-:root {
-  --navy:#142b4a;
-  --ink:#17263b;
-  --muted:#7b8797;
-  --line:#e5eaf0;
-  --pale:#f5f7fa;
-}
-* { box-sizing:border-box; }
-body {
-  margin:0;
-  background:var(--pale);
-  color:var(--ink);
-  font-family:Arial,"Noto Sans JP",sans-serif;
-}
-header {
-  background:white;
-  border-bottom:1px solid var(--line);
-  padding:25px 6%;
-}
-header h1 {
-  margin:0;
-  font-size:23px;
-  color:var(--navy);
-}
-nav {
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  padding:15px 6%;
-  background:white;
-  border-bottom:1px solid var(--line);
-}
-button {
-  cursor:pointer;
-  border:1px solid var(--line);
-  background:white;
-  color:var(--ink);
-  border-radius:6px;
-  padding:9px 14px;
-  font-size:13px;
-}
-button:hover { border-color:var(--navy); }
-button.active,.primary {
-  background:var(--navy);
-  color:white;
-  border-color:var(--navy);
-}
-main {
-  max-width:1050px;
-  margin:35px auto;
-  padding:0 20px 60px;
-}
-h2 {
-  font-size:21px;
-  color:var(--navy);
-  margin:0 0 20px;
-}
-h3 {
-  font-size:16px;
-  margin:28px 0 12px;
-}
-.section {
-  background:white;
-  border:1px solid var(--line);
-  border-radius:9px;
-  padding:22px;
-  margin-bottom:20px;
-}
-.item {
-  padding:12px 4px;
-  border-bottom:1px solid var(--line);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-}
-.item:last-child { border-bottom:0; }
-.item-name {
-  cursor:pointer;
-  font-weight:600;
-}
-.item-name:hover { color:#4774a5; }
-.muted,.tag {
-  color:var(--muted);
-  font-size:12px;
-}
-.tag { margin-left:8px; }
-.team-grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(130px,1fr));
-  gap:10px;
-}
-.team-card {
-  padding:20px;
-  background:white;
-  border:1px solid var(--line);
-  border-radius:8px;
-  text-align:center;
-  font-weight:bold;
-  color:var(--navy);
-  cursor:pointer;
-}
-.team-card:hover { border-color:var(--navy); }
-input {
-  padding:10px;
-  border:1px solid var(--line);
-  border-radius:6px;
-  font-size:14px;
-  width:100%;
-  min-width:0;
-}
-.form-row {
-  display:flex;
-  gap:8px;
-  margin:12px 0;
-}
-.edit-only { display:none; }
-.editing .edit-only { display:inline-block; }
-.edit-panel {
-  display:none;
-  padding:15px;
-  background:#f5f7fa;
-  border-radius:8px;
-  margin-top:15px;
-}
-.editing .edit-panel { display:block; }
-.danger { color:#b33; }
-.back { margin-bottom:20px; }
-.empty { color:var(--muted); font-size:13px; padding:12px 0; }
-footer {
-  text-align:center;
-  padding:25px;
-  color:var(--muted);
-  font-size:12px;
-}
-@media(max-width:600px) {
-  header { padding:20px; }
-  nav { padding:12px 15px; }
-  main { margin-top:22px; padding:0 14px 40px; }
-  .section { padding:16px; }
-  .form-row { flex-wrap:wrap; }
+:root{--navy:#142b4a;--ink:#17263b;--muted:#7b8797;--line:#e5eaf0;--pale:#f5f7fa;--white:#fff;--blue:#315b89}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,6vw,88px);position:sticky;top:0;background:#fffffff2;backdrop-filter:blur(10px);z-index:5}
+.brand{font-size:20px;font-weight:800;letter-spacing:.11em;color:var(--navy)}
+nav{display:flex;gap:24px}
+nav button{border:0;background:none;color:#637186;font-size:11px;letter-spacing:.12em;font-weight:700;padding:10px 0}
+nav button:hover,nav button.active{color:var(--navy)}
+main{max-width:1120px;margin:auto;padding:58px 28px 100px}
+.hero{padding:44px 0 52px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:10px;letter-spacing:.22em;color:#8995a5;font-weight:700}
+.hero h1{font-size:clamp(32px,5vw,54px);letter-spacing:.045em;color:var(--navy);margin:16px 0 10px}
+.hero p{font-size:13px;color:#748196;letter-spacing:.04em;margin:0}
+.searchwrap{margin-top:30px;max-width:650px;position:relative}
+.searchwrap span{position:absolute;left:17px;top:14px;color:#8390a0}
+.searchwrap input{width:100%;height:48px;border:1px solid #dce3eb;border-radius:3px;padding:0 16px 0 46px;outline:none;color:var(--ink);background:#fff}
+.searchwrap input:focus{border-color:#829bb8;box-shadow:0 0 0 3px #315b8910}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;margin:42px 0 18px}
+.sectionhead h2{font-size:19px;letter-spacing:.12em;color:var(--navy);margin:0}
+.sectionhead p{font-size:10px;color:#9aa4b1;letter-spacing:.12em;margin:0}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tile{border:1px solid var(--line);padding:20px 18px;min-height:110px;text-align:left;background:#fff;color:var(--navy);transition:.18s}
+.tile:hover{border-color:#9eafc3;background:#fbfcfe;transform:translateY(-2px)}
+.tile strong{display:block;font-size:13px;letter-spacing:.1em}
+.tile small{display:block;color:#929eac;font-size:10px;letter-spacing:.08em;margin-top:9px}
+.tile em{float:right;font-style:normal;color:#9aa7b5}
+.view{display:none}
+.view.active{display:block}
+.back{border:0;background:none;color:#77869a;font-size:11px;letter-spacing:.1em;padding:0;margin:0 0 28px}
+.page-title{display:flex;align-items:end;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:20px}
+.page-title h1{font-size:30px;color:var(--navy);letter-spacing:.1em;margin:0}
+.page-title p{font-size:10px;color:#98a2af;letter-spacing:.14em;margin:0}
+.tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin:25px 0 22px}
+.tab{border:0;background:none;padding:12px 1px;color:#8a96a5;font-size:11px;font-weight:700;letter-spacing:.1em;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab.active{color:var(--navy);border-color:var(--navy)}
+.filterrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.filterrow select{border:1px solid var(--line);background:white;color:#66758a;padding:9px 12px;border-radius:3px;font-size:11px}
+.count{font-size:10px;color:#9aa4b1;letter-spacing:.08em}
+.group{margin:22px 0 28px}
+.groupname{font-size:14px;letter-spacing:.06em;color:var(--navy);font-weight:750;padding:0 0 10px;border-bottom:1px solid var(--line);display:flex;align-items:baseline;gap:10px}
+.names{display:grid;grid-template-columns:repeat(2,1fr);column-gap:36px}
+.person{display:flex;justify-content:space-between;align-items:center;padding:13px 2px;border-bottom:1px solid #eef1f5;color:#33445a;font-size:13px}
+.person button{border:0;background:none;color:inherit;text-align:left;padding:0}
+.person button:hover{color:#315b89}
+.role{font-size:9px;color:#9aa5b2;letter-spacing:.08em}
+.teamlist{border-top:1px solid var(--line)}
+.teamrow{display:flex;align-items:baseline;gap:15px;padding:19px 5px;border-bottom:1px solid var(--line);width:100%;background:white;border-left:0;border-right:0;border-top:0;text-align:left}
+.teamrow:hover{background:#fafbfd}
+.abbr{font-size:14px;letter-spacing:.03em;font-weight:700;color:var(--navy);min-width:0}
+.fullname{display:none}
+.arrow{margin-left:auto;color:#aab4c0}
+.detail{border:1px solid var(--line);padding:26px;margin-top:24px}
+.detail h2{margin:0;color:var(--navy);letter-spacing:.08em}
+.detail .sub{color:#97a2b0;font-size:11px;margin-top:6px}
+.detail h3{font-size:11px;letter-spacing:.13em;color:#7e8b9b;margin:24px 0 8px}
+.detail p{font-size:13px;color:#526176;line-height:1.8}
+.profile-row{padding:13px 0;border-bottom:1px solid #eef1f5}
+.profile-label{font-size:9px;color:#9aa5b2;letter-spacing:.12em;margin-bottom:6px}
+.profile-value{font-size:13px;color:#526176}
+.inline-link{border:0;background:none;padding:0;color:#315b89;font:inherit}
+.inline-link:hover{text-decoration:underline}
+.footer{border-top:1px solid var(--line);margin-top:70px;padding-top:20px;color:#a2acb8;font-size:9px;letter-spacing:.12em;display:flex;justify-content:space-between}
+.empty{padding:35px 0;color:#9aa4b1;font-size:12px}
+@media(max-width:650px){
+ header{padding:0 18px;height:66px}
+ nav{gap:12px}
+ nav button{font-size:9px}
+ main{padding:35px 18px 70px}
+ .tiles{grid-template-columns:1fr 1fr}
+ .names{grid-template-columns:1fr}
+ .hero{padding:25px 0 36px}
+ .page-title h1{font-size:25px}
+ .fullname{font-size:10px}
+ .sectionhead{margin-top:32px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-  <h1>IdentityV Esports データベース</h1>
-</header>
-
-<nav id="nav">
+ <div class="brand">IdentityV Esports データベース</div>
+ <nav>
   <button class="active" onclick="go('home',this)">HOME</button>
   <button onclick="go('players',this)">PLAYERS</button>
   <button onclick="go('teams',this)">TEAMS</button>
-  <button id="editToggle" onclick="toggleEdit()">編集モード OFF</button>
-  <button class="edit-only primary" onclick="saveDatabase()">保存</button>
-</nav>
+ </nav>
+</header>
 
-<main id="app"></main>
-<footer>IdentityV Esports データベース</footer>
+<main>
+
+<section id="home" class="view active">
+ <div class="hero">
+  <div class="eyebrow">JAPAN IDENTITY V ESPORTS DATABASE</div>
+  <h1>IdentityV Esports</h1>
+  <p>日本第五人格競技シーン データベース</p>
+  <div class="searchwrap">
+   <span>⌕</span>
+   <input id="globalSearch" placeholder="選手名・チーム名・キーワードで検索" oninput="globalFind(this.value)">
+  </div>
+ </div>
+
+ <div class="sectionhead"><h2>ARCHIVE</h2><p>データベースを探す</p></div>
+
+ <div class="tiles">
+  <button class="tile" onclick="go('players')"><em>↗</em><strong>PLAYERS</strong><small>選手・コーチ・引退選手</small></button>
+  <button class="tile" onclick="go('teams')"><em>↗</em><strong>TEAMS</strong><small>現役チーム一覧</small></button>
+  <button class="tile" onclick="placeholder('TOURNAMENTS')"><em>↗</em><strong>TOURNAMENTS</strong><small>大会記録</small></button>
+  <button class="tile" onclick="placeholder('MATCHES')"><em>↗</em><strong>MATCHES</strong><small>試合記録</small></button>
+  <button class="tile" onclick="placeholder('STREAMS / ARCHIVES')"><em>↗</em><strong>STREAMS / ARCHIVES</strong><small>配信・動画資料</small></button>
+  <button class="tile" onclick="placeholder('TIMELINE')"><em>↗</em><strong>TIMELINE</strong><small>競技シーン年表</small></button>
+ </div>
+
+ <div class="sectionhead"><h2>ABOUT</h2><p>このデータベースについて</p></div>
+ <p style="font-size:12px;line-height:2;color:#78869a;max-width:650px">
+ 日本の第五人格eスポーツ競技シーンに関する選手・チーム・大会などの情報を整理し、記録するアーカイブです。
+ </p>
+</section>
+
+
+<section id="players" class="view">
+ <button class="back" onclick="go('home')">← HOME</button>
+
+ <div class="page-title">
+  <div><h1>PLAYERS</h1><p>選手一覧</p></div>
+  <p>JAPAN</p>
+ </div>
+
+ <div class="tabs">
+  <button class="tab active" data-tab="active" onclick="playerTab('active',this)">ACTIVE PLAYERS</button>
+  <button class="tab" data-tab="retired" onclick="playerTab('retired',this)">RETIRED PLAYERS</button>
+ </div>
+
+ <div class="filterrow">
+  <select id="teamFilter" onchange="renderPlayers()">
+   <option value="">すべてのチーム</option>
+  </select>
+  <span class="count" id="playerCount"></span>
+ </div>
+
+ <div id="playerList"></div>
+</section>
+
+
+<section id="teams" class="view">
+ <button class="back" onclick="go('home')">← HOME</button>
+ <div class="page-title">
+  <div><h1>TEAMS</h1><p>チーム一覧</p></div>
+  <p>NAME A—Z</p>
+ </div>
+ <div class="teamlist" id="teamList"></div>
+</section>
+
+
+<section id="detail" class="view">
+ <button class="back" onclick="go(lastPage)">← BACK</button>
+ <div id="detailContent"></div>
+</section>
+
+
+<section id="placeholder" class="view">
+ <button class="back" onclick="go('home')">← HOME</button>
+ <div class="page-title">
+  <div><h1 id="placeholderTitle">ARCHIVE</h1><p>COMING SOON</p></div>
+ </div>
+ <p class="empty">このセクションは今後追加予定です。</p>
+</section>
+
+
+<div class="footer">
+ <span>IdentityV Esports データベース</span>
+ <span>PROTOTYPE 0.3</span>
+</div>
+
+</main>
+
 
 <script>
-const initialTeams = [
-  {id:"AWG",name:"Arneb with WoG",players:[],coaches:[]},
-  {id:"AXIZ",name:"AXIZ WAVE",players:[],coaches:[]},
-  {id:"DFM",name:"Detonation FocusMe",players:[],coaches:[]},
-  {id:"FL",name:"FENNEL",players:[],coaches:[]},
-  {id:"QTD",name:"QT DIG",players:[],coaches:[]},
-  {id:"RC",name:"REJECT",players:[],coaches:[]},
-  {id:"SZ",name:"SCARZ",players:[],coaches:[]},
-  {id:"ZETA",name:"ZETA DIVISION",players:[],coaches:[]}
+
+/* =====================================
+   チーム・選手データ
+   =====================================
+
+   選手やスタッフを追加するときは、
+   この部分のデータを書き換えてください。
+
+   reading：読み方
+   duties：担当職種・役割
+*/
+
+
+const teams = [
+
+ {
+  id:'AWG',
+  name:'Arneb with WoG',
+
+  players:[
+   {
+    id:'aez',
+    name:'Aez',
+    reading:'',
+    duties:['IGL','救助職'],
+    category:'選手'
+   },
+   {
+    id:'batoru',
+    name:'batoru',
+    reading:'',
+    duties:[],
+    category:'選手'
+   },
+   {
+    id:'emmko',
+    name:'Emmko',
+    reading:'',
+    duties:[],
+    category:'選手'
+   },
+   {
+    id:'nameko',
+    name:'Nameko',
+    reading:'',
+    duties:[],
+    category:'選手'
+   },
+   {
+    id:'scorpion',
+    name:'Scorpion',
+    reading:'',
+    duties:[],
+    category:'選手'
+   }
+  ],
+
+  coaches:[
+   {
+    id:'tai',
+    name:'tai',
+    reading:'',
+    duties:[],
+    category:'コーチ'
+   }
+  ],
+
+  managers:[
+   {
+    id:'hnzn',
+    name:'HNZN',
+    reading:'',
+    duties:[],
+    category:'マネージャー'
+   }
+  ],
+
+  history:[],
+  records:[]
+ },
+
+ {
+  id:'AXIZ',
+  name:'AXIZ WAVE',
+  players:[],
+  coaches:[],
+  managers:[],
+  history:[],
+  records:[]
+ },
+
+ {
+  id:'DFM',
+  name:'Detonation FocusMe',
+  players:[],
+  coaches:[],
+  managers:[],
+  history:[],
+  records:[]
+ },
+
+ {
+  id:'FL',
+  name:'FENNEL',
+  players:[],
+  coaches:[],
+  managers:[],
+  history:[],
+  records:[]
+ },
+
+ {
+  id:'QTD',
+  name:'QT DIG',
+  players:[],
+  coaches:[],
+  managers:[],
+  history:[],
+  records:[]
+ },
+
+ {
+  id:'RC',
+  name:'REJECT',
+  players:[],
+  coaches:[],
+  managers:[],
+  history:[],
+  records:[]
+ },
+
+ {
+  id:'SZ',
+  name:'SCARZ',
+  players:[],
+  coaches:[],
+  managers:[],
+  history:[],
+  records:[]
+ },
+
+ {
+  id:'ZETA',
+  name:'ZETA DIVISION',
+  players:[],
+  coaches:[],
+  managers:[],
+  history:[],
+  records:[]
+ }
+
 ];
 
-function loadData() {
-  try {
-    const saved = JSON.parse(localStorage.getItem("idv_database"));
-    if (saved && Array.isArray(saved.teams) && Array.isArray(saved.retired)) {
-      return saved;
-    }
-  } catch(e) {}
-  return {
-    teams:JSON.parse(JSON.stringify(initialTeams)),
-    retired:[]
-  };
+
+/* 引退選手 */
+
+const retired = [];
+
+
+/* =====================================
+   ページ管理
+   ===================================== */
+
+let currentTab='active';
+let lastPage='players';
+
+
+function go(id,btn){
+
+ document.querySelectorAll('.view')
+  .forEach(x=>x.classList.remove('active'));
+
+ document.getElementById(id).classList.add('active');
+
+ if(btn){
+  document.querySelectorAll('nav button')
+   .forEach(x=>x.classList.remove('active'));
+
+  btn.classList.add('active');
+ }
+
+ window.scrollTo(0,0);
+
+ if(id==='players')renderPlayers();
+ if(id==='teams')renderTeams();
+
 }
 
-const database = loadData();
-let teams = database.teams;
-let retired = database.retired;
-let editing = false;
-let currentPage = "home";
-let detail = {};
 
-function saveDatabase() {
-  localStorage.setItem("idv_database",JSON.stringify({teams,retired}));
-  alert("保存しました！");
+/* =====================================
+   共通処理
+   ===================================== */
+
+function escapeHTML(value){
+
+ return String(value??'').replace(/[&<>"']/g,c=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+ })[c]);
+
 }
 
-function go(page,button) {
-  currentPage = page;
-  document.querySelectorAll("#nav button").forEach(b=>b.classList.remove("active"));
-  if(button) button.classList.add("active");
-  render();
+
+function getAllPeople(team){
+
+ return [
+  ...team.players,
+  ...team.coaches,
+  ...team.managers
+ ];
+
 }
 
-function toggleEdit() {
-  editing = !editing;
-  document.getElementById("editToggle").textContent =
-    editing ? "編集モード ON" : "編集モード OFF";
-  render();
-}
 
-function render() {
-  const app = document.getElementById("app");
-  app.classList.toggle("editing",editing);
-  if(currentPage==="home") renderHome();
-  if(currentPage==="players") renderPlayers();
-  if(currentPage==="teams") renderTeams();
-  if(currentPage==="detail") renderDetail();
-}
+function findPerson(id){
 
-function renderHome() {
-  document.getElementById("app").innerHTML = `
-    <h2>HOME</h2>
-    <div class="section">
-      <h3>IdentityV Esports データベース</h3>
-      <p class="muted">日本の第五人格競技シーンに関する選手・チーム情報をまとめたデータベースです。</p>
-      <button class="primary" onclick="go('players')">PLAYERSを見る</button>
-      <button onclick="go('teams')">TEAMSを見る</button>
-    </div>
-    <div class="section">
-      <h3>登録データ</h3>
-      <p>チーム数：${teams.length}</p>
-      <p>現役選手数：${teams.reduce((n,t)=>n+t.players.length,0)}</p>
-      <p>コーチ数：${teams.reduce((n,t)=>n+t.coaches.length,0)}</p>
-      <p>引退選手数：${retired.length}</p>
-    </div>
-  `;
-}
+ for(const team of teams){
 
-function escapeHTML(s) {
-  return String(s).replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",
-    '"':"&quot;","'":"&#39;"
-  })[c]);
-}
+  for(const type of ['players','coaches','managers']){
 
-function safeId(s) {
-  return String(s).replace(/[^a-zA-Z0-9_-]/g,"_");
-}
+   const person=team[type].find(p=>p.id===id);
 
-function personRow(name,role,open,remove,rename) {
-  const row=document.createElement("div");
-  row.className="item";
+   if(person){
+    return {person,team,type};
+   }
 
-  const label=document.createElement("span");
-  label.className="item-name";
-  label.textContent=name;
-  label.onclick=open;
-
-  const right=document.createElement("span");
-  right.innerHTML=`<span class="tag">${role}</span>`;
-
-  const edit=document.createElement("span");
-  edit.className="edit-only";
-
-  const renameBtn=document.createElement("button");
-  renameBtn.textContent="名前変更";
-  renameBtn.onclick=rename;
-
-  const deleteBtn=document.createElement("button");
-  deleteBtn.textContent="削除";
-  deleteBtn.className="danger";
-  deleteBtn.onclick=remove;
-
-  edit.append(renameBtn,deleteBtn);
-  right.appendChild(edit);
-  row.append(label,right);
-  return row;
-}
-
-function renderPlayers() {
-  const app=document.getElementById("app");
-  app.innerHTML=`
-    <h2>PLAYERS</h2>
-    <div class="section">
-      <h3>現役選手・コーチ</h3>
-      <div id="activePlayers"></div>
-    </div>
-    <div class="section">
-      <h3>引退選手</h3>
-      <div id="retiredPlayers"></div>
-      <div class="edit-panel">
-        <div class="form-row">
-          <input id="newRetired" placeholder="引退選手名">
-          <button class="primary" onclick="addRetired()">追加</button>
-        </div>
-      </div>
-    </div>
-  `;
-
-  const list=document.getElementById("activePlayers");
-
-  [...teams].sort((a,b)=>a.id.localeCompare(b.id)).forEach(team=>{
-    const group=document.createElement("div");
-    group.innerHTML=`<h3>${escapeHTML(team.id)}</h3>`;
-
-    team.players.slice().sort((a,b)=>a.name.localeCompare(b.name)).forEach(p=>{
-      group.appendChild(personRow(p.name,"選手",
-        ()=>showPerson(team.id,p.name,"player"),
-        ()=>removePerson(team.id,"players",p.name),
-        ()=>renamePerson(team.id,"players",p.name)));
-    });
-
-    team.coaches.slice().sort((a,b)=>a.name.localeCompare(b.name)).forEach(p=>{
-      group.appendChild(personRow(p.name,"コーチ",
-        ()=>showPerson(team.id,p.name,"coach"),
-        ()=>removePerson(team.id,"coaches",p.name),
-        ()=>renamePerson(team.id,"coaches",p.name)));
-    });
-
-    if(team.players.length===0 && team.coaches.length===0) {
-      group.innerHTML+='<p class="empty">登録されている選手はいません。</p>';
-    }
-
-    const add=document.createElement("div");
-    add.className="edit-panel";
-    add.innerHTML=`
-      <div class="form-row">
-        <input placeholder="選手名" id="player-${safeId(team.id)}">
-        <button onclick="addPerson('${safeId(team.id)}','players','player-${safeId(team.id)}')">選手追加</button>
-      </div>
-      <div class="form-row">
-        <input placeholder="コーチ名" id="coach-${safeId(team.id)}">
-        <button onclick="addPerson('${safeId(team.id)}','coaches','coach-${safeId(team.id)}')">コーチ追加</button>
-      </div>`;
-    group.appendChild(add);
-    list.appendChild(group);
-  });
-
-  const rlist=document.getElementById("retiredPlayers");
-  if(!retired.length) {
-    rlist.innerHTML='<p class="empty">登録されている引退選手はいません。</p>';
   }
 
-  retired.slice().sort((a,b)=>a.name.localeCompare(b.name)).forEach(p=>{
-    rlist.appendChild(personRow(p.name,"引退",
-      ()=>showPerson("",p.name,"retired"),
-      ()=>removeRetired(p.name),
-      ()=>renameRetired(p.name)));
-  });
+ }
+
+ const old=retired.find(p=>p.id===id);
+
+ if(old){
+  return {person:old,team:null,type:'retired'};
+ }
+
+ return null;
+
 }
 
 
-function addPerson(teamId,type,inputId) {
-  const input=document.getElementById(inputId);
-  const name=input.value.trim();
-  if(!name) return alert("名前を入力してください。");
+function personButton(person){
 
-  const team=teams.find(t=>t.id===teamId);
-  if(!team) return;
+ return `
+  <div class="person">
+   <button onclick="showPerson('${escapeHTML(person.id)}')">
+    ${escapeHTML(person.name)}
+   </button>
+   <span class="role">${escapeHTML(person.category||'')}</span>
+  </div>
+ `;
 
-  if(team[type].some(p=>p.name===name)) {
-    return alert("同じ名前が登録されています。");
-  }
-
-  team[type].push({name});
-  render();
 }
 
-function removePerson(teamId,type,name) {
-  if(!confirm(name+" を削除しますか？")) return;
-  const team=teams.find(t=>t.id===teamId);
-  if(!team) return;
-  team[type]=team[type].filter(p=>p.name!==name);
-  render();
+
+/* =====================================
+   PLAYERS
+   ===================================== */
+
+function playerTab(tab,btn){
+
+ currentTab=tab;
+
+ document.querySelectorAll('.tabs .tab')
+  .forEach(x=>x.classList.remove('active'));
+
+ btn.classList.add('active');
+
+ document.getElementById('teamFilter').style.display=
+  tab==='active'?'':'none';
+
+ renderPlayers();
+
 }
 
-function renamePerson(teamId,type,name) {
-  const team=teams.find(t=>t.id===teamId);
-  if(!team) return;
-  const person=team[type].find(p=>p.name===name);
-  if(!person) return;
 
-  const next=prompt("新しい名前を入力してください",name);
-  if(next && next.trim()) {
-    person.name=next.trim();
-    render();
-  }
-}
+function renderPlayers(){
 
-function addRetired() {
-  const input=document.getElementById("newRetired");
-  const name=input.value.trim();
-  if(!name) return alert("名前を入力してください。");
-  retired.push({name});
-  render();
-}
+ const searchInput=document.getElementById('globalSearch');
 
-function removeRetired(name) {
-  if(!confirm(name+" を削除しますか？")) return;
-  retired=retired.filter(p=>p.name!==name);
-  render();
-}
+ const q=(searchInput?.value||'').toLowerCase();
 
-function renameRetired(name) {
-  const person=retired.find(p=>p.name===name);
-  if(!person) return;
-  const next=prompt("新しい名前を入力してください",name);
-  if(next && next.trim()) {
-    person.name=next.trim();
-    render();
-  }
-}
+ const filter=document.getElementById('teamFilter').value;
 
-function renderTeams() {
-  const app=document.getElementById("app");
-  app.innerHTML=`
-    <h2>TEAMS</h2>
-    <div class="section">
-      <div class="team-grid" id="teamGrid"></div>
-      <div class="edit-panel">
-        <h3>チーム追加</h3>
-        <div class="form-row">
-          <input id="newTeamId" placeholder="略称（例：ABC）">
-          <input id="newTeamName" placeholder="正式名称">
-          <button class="primary" onclick="addTeam()">追加</button>
-        </div>
+ let html='';
+ let count=0;
+
+
+ /* 引退選手 */
+
+ if(currentTab==='retired'){
+
+  const list=retired.filter(p=>
+   p.name.toLowerCase().includes(q)
+  );
+
+  count=list.length;
+
+  html=list.length
+   ?'<div class="names">'+list
+      .sort((a,b)=>a.name.localeCompare(b.name))
+      .map(p=>personButton(p))
+      .join('')+'</div>'
+   :'<div class="empty">該当する選手はいません。</div>';
+
+ }
+
+
+ /* 現役選手 */
+
+ else{
+
+  teams
+   .filter(t=>
+    (!filter||t.id===filter)&&
+    (
+     !q||
+     t.id.toLowerCase().includes(q)||
+     t.name.toLowerCase().includes(q)||
+     getAllPeople(t).some(p=>p.name.toLowerCase().includes(q))
+    )
+   )
+   .sort((a,b)=>a.id.localeCompare(b.id))
+   .forEach(t=>{
+
+    const players=t.players
+     .slice()
+     .sort((a,b)=>a.name.localeCompare(b.name));
+
+    if(!players.length)return;
+
+    count+=players.length;
+
+    html+=`
+     <div class="group">
+      <div class="groupname">${escapeHTML(t.id)}</div>
+      <div class="names">
+       ${players.map(p=>personButton(p)).join('')}
       </div>
-    </div>
-  `;
-
-  const grid=document.getElementById("teamGrid");
-
-  teams.slice().sort((a,b)=>a.id.localeCompare(b.id)).forEach(t=>{
-    const card=document.createElement("div");
-    card.className="team-card";
-    card.textContent=t.id;
-    card.onclick=()=>showTeam(t.id);
-    grid.appendChild(card);
-  });
-}
-
-function addTeam() {
-  const id=document.getElementById("newTeamId").value.trim().toUpperCase();
-  const name=document.getElementById("newTeamName").value.trim();
-
-  if(!id || !name) return alert("略称と正式名称を入力してください。");
-  if(teams.some(t=>t.id===id)) return alert("その略称は既に登録されています。");
-
-  teams.push({
-    id:id,
-    name:name,
-    players:[],
-    coaches:[]
-  });
-
-  render();
-}
-
-function showTeam(id) {
-  if(!teams.some(t=>t.id===id)) return;
-  detail={type:"team",id:id};
-  currentPage="detail";
-  render();
-}
-
-function showPerson(teamId,name,type) {
-  detail={
-    type:"person",
-    teamId:teamId,
-    name:name,
-    personType:type
-  };
-  currentPage="detail";
-  render();
-}
-
-function renderDetail() {
-  const app=document.getElementById("app");
-
-  if(detail.type==="team") {
-    const t=teams.find(x=>x.id===detail.id);
-    if(!t) return go("teams");
-
-    app.innerHTML=`
-      <button class="back" onclick="go('teams')">← TEAMSに戻る</button>
-      <h2>${escapeHTML(t.id)}</h2>
-      <div class="section">
-        <h3>${escapeHTML(t.name)}</h3>
-        <h3>選手</h3>
-        <div id="detailPlayers"></div>
-        <h3>コーチ</h3>
-        <div id="detailCoaches"></div>
-        <div class="edit-panel">
-          <button onclick="editTeam('${safeId(t.id)}')">チーム情報を編集</button>
-          <button class="danger" onclick="deleteTeam('${safeId(t.id)}')">チーム削除</button>
-        </div>
-      </div>
+     </div>
     `;
 
-    ["players","coaches"].forEach(type=>{
-      const target=document.getElementById(
-        type==="players"?"detailPlayers":"detailCoaches"
-      );
+   });
 
-      const arr=t[type];
 
-      if(!arr.length) {
-        target.innerHTML='<p class="empty">登録なし</p>';
-      }
-
-      arr.slice().sort((a,b)=>a.name.localeCompare(b.name)).forEach(p=>{
-        target.appendChild(personRow(
-          p.name,
-          type==="players"?"選手":"コーチ",
-          ()=>showPerson(t.id,p.name,type==="players"?"player":"coach"),
-          ()=>removePerson(t.id,type,p.name),
-          ()=>renamePerson(t.id,type,p.name)
-        ));
-      });
-    });
-
-  } else {
-    const {teamId,name,personType}=detail;
-    const team=teams.find(t=>t.id===teamId);
-    let person;
-
-    if(personType==="retired") {
-      person=retired.find(p=>p.name===name);
-    } else if(team) {
-      const type=personType==="player"?"players":"coaches";
-      person=team[type].find(p=>p.name===name);
-    }
-
-    if(!person) {
-      app.innerHTML=`
-        <button onclick="go('players')">← PLAYERSに戻る</button>
-        <p>情報がありません。</p>
-      `;
-      return;
-    }
-
-    app.innerHTML=`
-      <button class="back" onclick="go('players')">← PLAYERSに戻る</button>
-      <h2>${escapeHTML(person.name)}</h2>
-      <div class="section">
-        <p>区分：${
-          personType==="retired"?"引退":
-          personType==="coach"?"コーチ":"選手"
-        }</p>
-        <p>所属：${team?escapeHTML(team.id):
-          personType==="retired"?"引退選手":"未登録"}</p>
-      </div>
-    `;
-  }
-}
-
-function editTeam(id) {
-  const t=teams.find(x=>x.id===id);
-  if(!t) return;
-
-  const newId=prompt("チーム略称",t.id);
-  if(!newId || !newId.trim()) return;
-
-  const newName=prompt("チーム正式名称",t.name);
-  if(!newName || !newName.trim()) return;
-
-  const normalized=newId.trim().toUpperCase();
-
-  if(teams.some(x=>x!==t && x.id===normalized)) {
-    return alert("その略称は既に使われています。");
+  if(!html){
+   html='<div class="empty">該当する選手はいません。</div>';
   }
 
-  t.id=normalized;
-  t.name=newName.trim();
-  detail.id=normalized;
-  render();
+ }
+
+ document.getElementById('playerList').innerHTML=html;
+
+ document.getElementById('playerCount').textContent=
+  count+' RECORDS';
+
 }
 
-function deleteTeam(id) {
-  if(!confirm("このチームを削除しますか？所属選手・コーチも削除されます。")) return;
 
-  teams=teams.filter(t=>t.id!==id);
-  go("teams");
+/* =====================================
+   TEAMS
+   ===================================== */
+
+function renderTeams(){
+
+ document.getElementById('teamList').innerHTML=
+  [...teams]
+   .sort((a,b)=>a.id.localeCompare(b.id))
+   .map(t=>`
+    <button class="teamrow" onclick="showTeam('${t.id}')">
+     <span class="abbr">${escapeHTML(t.id)}</span>
+     <span class="arrow">›</span>
+    </button>
+   `)
+   .join('');
+
 }
 
-render();
+
+function showTeam(id){
+
+ const t=teams.find(x=>x.id===id);
+
+ if(!t)return;
+
+ lastPage='teams';
+
+
+ const roster=t.players.length
+  ?t.players
+    .slice()
+    .sort((a,b)=>a.name.localeCompare(b.name))
+    .map(p=>personButton(p))
+    .join('')
+  :'<p>所属選手はまだ登録されていません。</p>';
+
+
+ const coaches=t.coaches.length
+  ?t.coaches
+    .slice()
+    .sort((a,b)=>a.name.localeCompare(b.name))
+    .map(p=>personButton(p))
+    .join('')
+  :'<p>コーチはまだ登録されていません。</p>';
+
+
+ const managers=t.managers.length
+  ?t.managers
+    .slice()
+    .sort((a,b)=>a.name.localeCompare(b.name))
+    .map(p=>personButton(p))
+    .join('')
+  :'<p>マネージャーはまだ登録されていません。</p>';
+
+
+ document.getElementById('detailContent').innerHTML=`
+
+  <div class="detail">
+
+   <h2>${escapeHTML(t.id)}</h2>
+
+   <div class="sub">${escapeHTML(t.name)}</div>
+
+   <h3>ROSTER</h3>
+   <div class="names">${roster}</div>
+
+   <h3>COACHES</h3>
+   <div class="names">${coaches}</div>
+
+   <h3>MANAGERS</h3>
+   <div class="names">${managers}</div>
+
+   <h3>HISTORY / RECORDS</h3>
+   <p>チームの歴史・過去のロスター・大会成績などを掲載する予定です。</p>
+
+  </div>
+
+ `;
+
+ go('detail');
+
+}
+
+
+/* =====================================
+   個人紹介ページ
+   ===================================== */
+
+function showPerson(id){
+
+ const result=findPerson(id);
+
+ if(!result)return;
+
+ const {person,team,type}=result;
+
+ lastPage='players';
+
+
+ const category=
+  type==='players'?'選手':
+  type==='coaches'?'コーチ':
+  type==='managers'?'マネージャー':
+  '引退選手';
+
+
+ const duties=person.duties||[];
+
+ const reading=person.reading||'未登録';
+
+
+ const teamName=team
+  ?`<button class="inline-link" onclick="showTeam('${team.id}')">${escapeHTML(team.id)}</button>`
+  :'引退選手';
+
+
+ document.getElementById('detailContent').innerHTML=`
+
+  <div class="detail">
+
+   <h2>${escapeHTML(person.name)}</h2>
+
+   <div class="sub">${escapeHTML(category)}</div>
+
+
+   <h3>PROFILE</h3>
+
+   <div class="profile-row">
+    <div class="profile-label">NAME</div>
+    <div class="profile-value">${escapeHTML(person.name)}</div>
+   </div>
+
+   <div class="profile-row">
+    <div class="profile-label">READING</div>
+    <div class="profile-value">${escapeHTML(reading)}</div>
+   </div>
+
+   <div class="profile-row">
+    <div class="profile-label">CATEGORY</div>
+    <div class="profile-value">${escapeHTML(category)}</div>
+   </div>
+
+   <div class="profile-row">
+    <div class="profile-label">TEAM</div>
+    <div class="profile-value">${teamName}</div>
+   </div>
+
+   <div class="profile-row">
+    <div class="profile-label">DUTIES</div>
+    <div class="profile-value">
+     ${duties.length
+      ?duties.map(d=>escapeHTML(d)).join(' / ')
+      :'未登録'}
+    </div>
+   </div>
+
+
+   <h3>TEAM HISTORY</h3>
+   <p>所属チーム・所属期間を掲載する予定です。</p>
+
+   <h3>COMPETITIVE RECORD</h3>
+   <p>大会出場履歴・戦績を掲載する予定です。</p>
+
+   <h3>RELATED ARCHIVES</h3>
+   <p>配信・動画・SNS投稿などを掲載する予定です。</p>
+
+  </div>
+
+ `;
+
+ go('detail');
+
+}
+
+
+/* =====================================
+   ARCHIVE
+   ===================================== */
+
+function placeholder(title){
+
+ document.getElementById('placeholderTitle').textContent=title;
+
+ go('placeholder');
+
+}
+
+
+/* =====================================
+   検索
+   ===================================== */
+
+function globalFind(value){
+
+ if(!value)return;
+
+ currentTab='active';
+
+ go('players');
+
+ document.querySelectorAll('.tabs .tab')
+  .forEach(x=>x.classList.remove('active'));
+
+ document.querySelector('[data-tab="active"]')
+  .classList.add('active');
+
+ document.getElementById('teamFilter').value='';
+
+ renderPlayers();
+
+}
+
+
+/* =====================================
+   初期設定
+   ===================================== */
+
+document.getElementById('teamFilter').innerHTML=
+ '<option value="">すべてのチーム</option>'+
+ teams.map(t=>
+  `<option value="${t.id}">${escapeHTML(t.id)}</option>`
+ ).join('');
+
+
+renderPlayers();
+renderTeams();
+
 </script>
+
 </body>
 </html>
-
