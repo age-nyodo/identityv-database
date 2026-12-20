@@ -112,8 +112,16 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
 .detail-head{
  padding:30px 28px;background:var(--navy);color:white;border-radius:4px
 }
-.detail-head h2{margin:12px 0 5px;font-size:30px;letter-spacing:.04em}
-.detail-head .sub{color:#c2cfdd;font-size:12px}
+.detail-head h2{margin:0;font-size:30px;letter-spacing:.04em}
+.detail-head .sub{color:#c2cfdd;font-size:12px;margin-top:7px}
+
+/* 名前・読み方・年齢・誕生日 */
+.person-heading{
+ display:flex;align-items:baseline;flex-wrap:wrap;gap:12px
+}
+.person-meta{
+ color:#c2cfdd;font-size:11px;letter-spacing:.03em
+}
 
 .detail-section{
  margin-top:18px;border:1px solid var(--line);
@@ -125,14 +133,61 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
 }
 .detail-section h3:after{content:"";height:1px;flex:1;background:var(--line)}
 
-/* プロフィール：3項目ずつ2段 */
-.profile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px}
-.profile-item{padding:13px 0;border-bottom:1px solid #eef1f5;min-width:0}
-.profile-label{font-size:9px;color:#98a4b2;letter-spacing:.13em;margin-bottom:7px}
-.profile-value{font-size:13px;color:#405168;line-height:1.7;overflow-wrap:anywhere}
-.profile-divider{height:15px;grid-column:1/-1}
+/* プロフィール */
+.profile-grid{
+ display:flex;
+ flex-direction:column
+}
+.profile-item{
+ display:grid;
+ grid-template-columns:110px minmax(0,1fr);
+ align-items:center;
+ gap:12px;
+ padding:13px 0;
+ border-bottom:1px solid #eef1f5;
+ min-width:0
+}
+.profile-label{
+ font-size:10px;
+ color:#98a4b2;
+ letter-spacing:.13em;
+ margin-bottom:0
+}
+.profile-value{
+ font-size:13px;
+ color:#405168;
+ line-height:1.7;
+ overflow-wrap:anywhere
+}
 .profile-value a{color:var(--blue);text-decoration:none}
 .profile-value a:hover{text-decoration:underline}
+
+/* 経歴 */
+.career-list{display:flex;flex-direction:column}
+.career-item{
+ display:grid;
+ grid-template-columns:95px minmax(0,1fr);
+ gap:12px;
+ padding:7px 0;
+ border:0;
+ font-size:12px;
+ line-height:1.7
+}
+.career-period{color:#8b98a8;white-space:nowrap}
+.career-description{color:#405168;overflow-wrap:anywhere}
+
+/* 受賞実績 */
+.award-list{display:flex;flex-direction:column}
+.award-item{
+ display:grid;
+ grid-template-columns:95px minmax(0,1fr);
+ gap:12px;
+ padding:7px 0;
+ font-size:12px;
+ line-height:1.7
+}
+.award-period{color:#8b98a8;white-space:nowrap}
+.award-description{color:#405168;overflow-wrap:anywhere}
 
 .history-list{display:flex;flex-direction:column}
 .history-item{
@@ -142,6 +197,17 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
 .history-period{color:#8b98a8;font-size:11px}
 .history-description{color:#405168;font-size:13px;line-height:1.7}
 .empty{padding:20px 0;color:#9aa4b1;font-size:12px}
+
+/* 試合データ・配信アーカイブ */
+.player-data-links{display:flex;flex-direction:column}
+.player-data-link{
+ display:flex;align-items:center;justify-content:space-between;
+ padding:16px 3px;border-bottom:1px solid #eef1f5;
+ color:#405168;text-decoration:none;font-size:13px;font-weight:600;
+ background:none;border-top:0;border-left:0;border-right:0;text-align:left;width:100%
+}
+.player-data-link:hover{background:#fafbfd;color:var(--blue)}
+.player-data-link span:last-child{color:#9aa7b5;font-weight:400}
 
 /* 大会成績 */
 .sample-note{
@@ -173,6 +239,61 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
 .social-url{font-size:10px;color:#8a98a9;margin-top:4px;overflow-wrap:anywhere}
 .social-arrow{margin-left:auto;color:#aab4c0;flex-shrink:0}
 
+/* 相関図 */
+.relationship-intro{font-size:12px;color:#8491a1;line-height:1.8;margin:0 0 18px}
+.network{
+ position:relative;width:100%;height:360px;
+ background:#fbfcfe;border:1px solid var(--line);border-radius:4px;
+ overflow:hidden;margin:18px 0
+}
+.network svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.network-line{stroke:#9aafc7;stroke-width:1.8;fill:none}
+.network-center,.network-person{
+ position:absolute;transform:translate(-50%,-50%);
+ display:flex;align-items:center;justify-content:center;text-align:center;
+ border-radius:10px;padding:10px 13px;min-width:76px;max-width:115px;
+ font-size:12px;line-height:1.4;overflow-wrap:anywhere;
+}
+.network-center{
+ left:50%;top:50%;background:var(--navy);color:white;
+ font-weight:750;min-width:100px;z-index:2
+}
+.network-person{
+ background:#edf3f9;color:#24476e;border:1px solid #cbd8e6;
+ z-index:2
+}
+.network-label{
+ position:absolute;transform:translate(-50%,-50%);
+ font-size:9px;color:#71839a;background:#fff;
+ border:1px solid #e4eaf1;border-radius:12px;
+ padding:3px 7px;white-space:nowrap;z-index:3
+}
+.relationship-list{margin-top:16px}
+.relationship-item{
+ display:flex;align-items:center;gap:10px;
+ border-bottom:1px solid #eef1f5;padding:12px 2px;
+ font-size:12px;color:#405168
+}
+.relationship-item strong{color:var(--navy)}
+.relationship-item small{color:#8b98a8;margin-left:auto}
+.relationship-form{
+ display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:12px
+}
+.relationship-form select,.relationship-form input{
+ min-width:0;width:100%;padding:10px;border:1px solid var(--line);
+ border-radius:3px;background:white;color:#526176;font-size:11px
+}
+.small-button{
+ border:1px solid #cbd7e4;background:#f7f9fc;color:var(--blue);
+ padding:9px 13px;border-radius:3px;font-size:11px
+}
+.small-button:hover{background:#edf3f9}
+.remove-button{
+ border:0;background:none;color:#a0aab6;font-size:11px;padding:5px
+}
+.remove-button:hover{color:#b45c5c}
+.save-note{font-size:10px;color:#9aa4b1;margin-top:10px;line-height:1.7}
+
 .footer{
  border-top:1px solid var(--line);margin-top:70px;padding-top:20px;
  color:#a2acb8;font-size:9px;letter-spacing:.12em;display:flex;justify-content:space-between
@@ -191,17 +312,24 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
  .detail-head{padding:24px 20px}
  .detail-head h2{font-size:25px}
  .detail-section{padding:19px 17px}
- .profile-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 10px}
+ .profile-item{grid-template-columns:95px minmax(0,1fr);gap:8px}
  .record-grid{grid-template-columns:1fr 1fr}
  .history-item{grid-template-columns:90px 1fr;gap:10px}
+ .career-item,.award-item{grid-template-columns:85px minmax(0,1fr);gap:8px}
  .profile-value{font-size:12px}
+ .network{height:330px}
+ .relationship-form{grid-template-columns:1fr 1fr}
+ .relationship-form button{grid-column:1/-1}
 }
 @media(max-width:390px){
  .brand{font-size:12px}
  nav{gap:8px}
  nav button{font-size:8px}
  .record-grid{grid-template-columns:1fr}
- .profile-grid{gap:0 7px}
+ .profile-item{grid-template-columns:85px minmax(0,1fr);gap:7px}
+ .career-item,.award-item{grid-template-columns:78px minmax(0,1fr);gap:7px}
+ .network{height:300px}
+ .person-meta{font-size:10px}
 }
 </style>
 </head>
@@ -232,7 +360,7 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
   <button class="tile" onclick="go('players')"><em>↗</em><strong>PLAYERS</strong><small>選手・コーチ・引退選手</small></button>
   <button class="tile" onclick="go('teams')"><em>↗</em><strong>TEAMS</strong><small>現役チーム一覧</small></button>
   <button class="tile" onclick="placeholder('TOURNAMENTS')"><em>↗</em><strong>TOURNAMENTS</strong><small>大会記録</small></button>
-  <button class="tile" onclick="placeholder('MATCHES')"><em>↗</em><strong>MATCHES</strong><small>試合記録</small></button>
+  <button class="tile" onclick="go('relationships')"><em>↗</em><strong>RELATIONSHIPS</strong><small>選手の相関図</small></button>
   <button class="tile" onclick="placeholder('STREAMS / ARCHIVES')"><em>↗</em><strong>STREAMS / ARCHIVES</strong><small>配信・動画資料</small></button>
   <button class="tile" onclick="placeholder('TIMELINE')"><em>↗</em><strong>TIMELINE</strong><small>競技シーン年表</small></button>
  </div>
@@ -262,8 +390,15 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
  <div class="teamlist" id="teamList"></div>
 </section>
 
+<section id="relationships" class="view">
+ <button class="back" onclick="go('home')">← HOME</button>
+ <div class="page-title"><div><h1>RELATIONSHIPS</h1><p>選手の相関図</p></div><p>PLAYER NETWORK</p></div>
+ <p class="relationship-intro">選手を選択すると、その選手を中心とした相関図を表示します。</p>
+ <div class="roster-wrap" id="relationshipPlayerList"></div>
+</section>
+
 <section id="detail" class="view">
- <button class="back" onclick="go(lastPage)">← BACK</button>
+ <button class="back" id="detailBack" onclick="go(lastPage)">← BACK</button>
  <div id="detailContent"></div>
 </section>
 
@@ -275,7 +410,7 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
 
 <div class="footer">
  <span>IdentityV Esports データベース</span>
- <span>PROTOTYPE 0.6</span>
+ <span>PROTOTYPE 0.7</span>
 </div>
 </main>
 
@@ -310,43 +445,39 @@ const teams=[
     category:'サバイバー',
     birthday:'2001/9/28',
     bloodType:'B',
-
-    teamHistory:[
-     {team:'DT',period:'2019/5 – 2019/8'},
-     {team:'ALC',period:'2019/10 – 2020/2'},
-     {team:'Rs',period:'2020/4 – 2021/4'},
-     {team:'AXIZ',period:'2021/7 – 現在'}
+    mbti:'ESTP-T',
+    loveMbti:'FAPO',
+    teamStart:'2021/7',
+    career:[
+     {period:'2023.5',description:'Call of Abyss Ⅵ / ベスト12'},
+     {period:'2023.7',description:'Identity V Japan League 2023 Summer / 6位'},
+     {period:'2023.9',description:'Identity V Stellaris Challenge 日本代表選出 / 準優勝'},
+     {period:'2023.12',description:'Identity V Japan League 2023 Fall / 7位'},
+     {period:'2024.5',description:'Call of Abyss Ⅶ / ベスト8'},
+     {period:'2024.7',description:'Identity V Japan League 2024 Summer / 5位'},
+     {period:'2024.12',description:'Identity V Japan League 2024 Fall / 優勝'},
+     {period:'2025.5',description:'Call of Abyss Ⅷ / 3位'},
+     {period:'2025.7',description:'Identity V Japan League 2025 Summer / 3位'},
+     {period:'2025.12',description:'Identity V Japan League 2025 fall / 3位'},
+     {period:'2026.5',description:'Call of the Abyss Ⅸ / ベスト8'},
+     {period:'2026.8',description:'Identity V Japan League 2026 Summer / 4位'}
     ],
-
-    career:[],
-
-    competitiveRecords:[
-     {
-      season:'2026秋季',
-      sample:true,
-      tournaments:[
-       {name:'2026 秋季 Identity V Japan League',result:'出場'},
-       {name:'2026 Autumn Playoffs',result:'出場'}
-      ],
-      averageKite:'85.4秒',
-      averageFirstKite:'72.1秒',
-      averageEscapeRate:'48.0%'
-     }
+    awards:[
+     {period:'2025.7',description:'最優秀サバイバー賞'}
     ],
-
+    streamArchive:'',
     socials:{
      x:'https://x.com/nyan_desu_?s=21',
      xSub:'https://x.com/nyansabu_?s=21',
      youtube:'https://youtube.com/@nyan_3150?si=pNgJ3RPn4JpukEhA',
      tiktok:'https://www.tiktok.com/@berowow_?_r=1&_t=ZS-9CNnOVlVQg8',
      mirrativ:'9797309'
-    },
-    streamArchive:''
+    }
    },
-   {id:'atto',name:'Atto',reading:'あっと',duties:[],category:'サバイバー'},
-   {id:'takakou',name:'Takakou',reading:'たかこう',duties:[],category:'サバイバー'},
-   {id:'zuter',name:'zuter',reading:'ずーたー',duties:[],category:'サバイバー'},
-   {id:'monop',name:'monoP',reading:'ものぴー',duties:[],category:'サバイバー'}
+   {id:'atto',name:'Atto',reading:'あっと',duties:[],category:'サバイバー',mbti:''},
+   {id:'takakou',name:'Takakou',reading:'たかこう',duties:[],category:'サバイバー',mbti:''},
+   {id:'zuter',name:'zuter',reading:'ずーたー',duties:[],category:'サバイバー',mbti:''},
+   {id:'monop',name:'monoP',reading:'ものぴー',duties:[],category:'サバイバー',mbti:''}
   ],
   coaches:[],managers:[],history:[],records:[]
  },
@@ -360,11 +491,6 @@ const teams=[
 
 const retired=[];
 
-const availableSeasons=[
- '2026秋季','2026夏季','2025秋季','2025夏季',
- '2024秋季','2024夏季','2023秋季','2023夏季'
-];
-
 
 /* =====================================
    ページ管理
@@ -372,7 +498,8 @@ const availableSeasons=[
 
 let currentTab='active';
 let lastPage='players';
-let selectedSeason='2026秋季';
+let personReturnContext='players';
+let personReturnTeamId='';
 
 function go(id,btn){
  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
@@ -390,6 +517,15 @@ function go(id,btn){
  window.scrollTo(0,0);
  if(id==='players')renderPlayers();
  if(id==='teams')renderTeams();
+ if(id==='relationships')renderRelationshipPlayers();
+}
+
+function goBackFromPerson(){
+ if(personReturnContext==='team'&&personReturnTeamId){
+  showTeam(personReturnTeamId);
+ }else{
+  go('players');
+ }
 }
 
 
@@ -419,6 +555,13 @@ function findPerson(id){
  return null;
 }
 
+function getAllRegisteredPeople(){
+ return [
+  ...teams.flatMap(t=>getAllPeople(t)),
+  ...retired
+ ];
+}
+
 function personSearchText(person){
  return [
   person.name,person.reading,person.category,
@@ -446,10 +589,10 @@ function safeUrl(url){
  return '';
 }
 
-function personButton(person){
+function personButton(person,returnContext='players',teamId=''){
  return `
   <div class="person">
-   <button onclick="showPerson('${escapeHTML(person.id)}')">
+   <button onclick="showPerson('${escapeHTML(person.id)}','${returnContext}','${escapeHTML(teamId)}')">
     <span class="person-name">${escapeHTML(person.name)}</span>
     ${person.reading?`<span class="person-reading">${escapeHTML(person.reading)}</span>`:''}
    </button>
@@ -481,7 +624,7 @@ function renderPlayers(){
    .sort((a,b)=>a.name.localeCompare(b.name));
   count=list.length;
   html=list.length
-   ?`<div class="roster-wrap"><div class="names">${list.map(personButton).join('')}</div></div>`
+   ?`<div class="roster-wrap"><div class="names">${list.map(p=>personButton(p,'players')).join('')}</div></div>`
    :'<div class="empty">該当する選手はいません。</div>';
  }else{
   html='<div class="roster-wrap">';
@@ -499,7 +642,7 @@ function renderPlayers(){
    html+=`
     <div class="group">
      <div class="groupname">${escapeHTML(t.id)}<small>${escapeHTML(t.name)}</small></div>
-     <div class="names">${players.map(personButton).join('')}</div>
+     <div class="names">${players.map(p=>personButton(p,'players')).join('')}</div>
     </div>
    `;
   });
@@ -532,11 +675,14 @@ function showTeam(id){
 
  function memberList(list){
   return list.length
-   ?`<div class="names">${list.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(personButton).join('')}</div>`
+   ?`<div class="names">${list.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(p=>personButton(p,'team',t.id)).join('')}</div>`
    :'<div class="empty">未登録</div>';
  }
 
  const history=t.history||[];
+
+ document.getElementById('detailBack').onclick="go('teams')";
+ document.getElementById('detailBack').setAttribute('onclick',"go('teams')");
 
  document.getElementById('detailContent').innerHTML=`
   <div class="detail-shell">
@@ -577,14 +723,11 @@ const socialIcons={
 
 function socialRow(label,key,url){
  let actualUrl=url;
-
  if(key==='mirrativ'&&/^\d+$/.test(String(url||''))){
   actualUrl='https://www.mirrativ.com/user/'+url;
  }
-
  const safe=safeUrl(actualUrl);
  if(!safe)return '';
-
  return `
   <a class="social-link"
      href="${escapeHTML(safe)}"
@@ -603,79 +746,91 @@ function socialRow(label,key,url){
 
 
 /* =====================================
-   経歴
+   経歴・受賞実績
    ===================================== */
 
-function renderHistory(person){
- const teamHistory=person.teamHistory||[];
+function renderCareer(person){
  const career=person.career||[];
- let html='';
 
- if(teamHistory.length){
-  html+=teamHistory.map(h=>`
-   <div class="history-item">
-    <div class="history-period">${escapeHTML(h.period||'')}</div>
-    <div class="history-description"><strong>${escapeHTML(h.team||'')}</strong></div>
-   </div>
-  `).join('');
+ if(!career.length){
+  return '<div class="empty">経歴はまだ登録されていません。</div>';
  }
 
- if(career.length){
-  html+=career.map(h=>`
-   <div class="history-item">
-    <div class="history-period">${escapeHTML(h.period||'')}</div>
-    <div class="history-description">
-     <strong>${escapeHTML(h.title||h.name||'')}</strong>
-     ${h.description?`<div>${escapeHTML(h.description)}</div>`:''}
-    </div>
-   </div>
-  `).join('');
+ return career.map(item=>`
+  <div class="career-item">
+   <div class="career-period">${escapeHTML(item.period||'')}</div>
+   <div class="career-description">${escapeHTML(item.description||item.title||item.name||'')}</div>
+  </div>
+ `).join('');
+}
+
+function renderAwards(person){
+ const awards=person.awards||[];
+
+ if(!awards.length){
+  return '<div class="empty">受賞実績はまだ登録されていません。</div>';
  }
 
- return html||'<div class="empty">経歴はまだ登録されていません。</div>';
+ return awards.map(item=>`
+  <div class="award-item">
+   <div class="award-period">${escapeHTML(item.period||'')}</div>
+   <div class="award-description">${escapeHTML(item.description||item.title||item.name||'')}</div>
+  </div>
+ `).join('');
 }
 
 
 /* =====================================
-   大会成績
+   試合データ・配信アーカイブ
    ===================================== */
 
-function renderCompetitiveRecord(person){
- const records=person.competitiveRecords||[];
- const record=records.find(r=>r.season===selectedSeason);
- const area=document.getElementById('competitiveContent');
- if(!area)return;
+function showPlayerMatchData(id){
+ const result=findPerson(id);
+ if(!result)return;
 
- if(!record){
-  area.innerHTML='<div class="empty">このシーズンの成績は未登録です。</div>';
+ document.getElementById('detailBack').setAttribute('onclick','goBackFromPerson()');
+ document.getElementById('detailContent').innerHTML=`
+  <div class="detail-shell">
+   <div class="detail-head">
+    <div class="eyebrow">PLAYER DATA</div>
+    <h2>${escapeHTML(result.person.name)}</h2>
+    <div class="sub">試合データ</div>
+   </div>
+   <section class="detail-section">
+    <h3>MATCH DATA</h3>
+    <div class="empty">個人の試合データは今後追加予定です。</div>
+   </section>
+  </div>
+ `;
+ go('detail');
+}
+
+function showPlayerArchive(id){
+ const result=findPerson(id);
+ if(!result)return;
+
+ const archiveUrl=safeUrl(result.person.streamArchive||'');
+
+ if(archiveUrl){
+  window.open(archiveUrl,'_blank','noopener,noreferrer');
   return;
  }
 
- const tournaments=record.tournaments||[];
- const metrics=[
-  {label:'AVERAGE KITE',value:record.averageKite},
-  {label:'AVERAGE FIRST KITE',value:record.averageFirstKite},
-  {label:'AVERAGE ESCAPE RATE',value:record.averageEscapeRate}
- ];
-
- area.innerHTML=`
-  ${record.sample?'<div class="sample-note">SAMPLE DATA / 仮の表示データ</div>':''}
-  <div class="profile-label">TOURNAMENTS / APPEARANCES</div>
-  ${tournaments.length?tournaments.map(t=>`
-   <div class="tournament-row">
-    <span>${escapeHTML(typeof t==='string'?t:t.name||'')}</span>
-    <span class="tournament-result">${escapeHTML(typeof t==='string'?'出場':t.result||'')}</span>
+ document.getElementById('detailBack').setAttribute('onclick','goBackFromPerson()');
+ document.getElementById('detailContent').innerHTML=`
+  <div class="detail-shell">
+   <div class="detail-head">
+    <div class="eyebrow">PLAYER ARCHIVES</div>
+    <h2>${escapeHTML(result.person.name)}</h2>
+    <div class="sub">配信アーカイブ</div>
    </div>
-  `).join(''):'<div class="empty">出場大会は未登録です。</div>'}
-  <div class="record-grid">
-   ${metrics.map(m=>`
-    <div class="record-card">
-     <div class="profile-label">${escapeHTML(m.label)}</div>
-     <div class="record-number">${escapeHTML(m.value||'未登録')}</div>
-    </div>
-   `).join('')}
+   <section class="detail-section">
+    <h3>STREAM ARCHIVES</h3>
+    <div class="empty">配信アーカイブはまだ登録されていません。</div>
+   </section>
   </div>
  `;
+ go('detail');
 }
 
 
@@ -683,13 +838,14 @@ function renderCompetitiveRecord(person){
    個人紹介ページ
    ===================================== */
 
-function showPerson(id){
+function showPerson(id,returnContext='players',teamId=''){
  const result=findPerson(id);
  if(!result)return;
 
  const {person,team,type}=result;
- lastPage='players';
- selectedSeason='2026秋季';
+ personReturnContext=returnContext;
+ personReturnTeamId=teamId;
+ lastPage=returnContext==='team'?'teams':'players';
 
  const category=
   type==='coaches'?'コーチ':
@@ -703,6 +859,9 @@ function showPerson(id){
   ?`<a href="#" onclick="showTeam('${escapeHTML(team.id)}');return false">${escapeHTML(team.id)}</a>`
   :'未登録';
 
+ const positionValue=
+  `${person.category||category}${duties.length?' / '+duties.map(escapeHTML).join('・'):''}`;
+
  const socials=person.socials||{};
 
  const socialHTML=[
@@ -713,68 +872,72 @@ function showPerson(id){
   socialRow('ミラティブ','mirrativ',socials.mirrativ)
  ].filter(Boolean).join('');
 
- const seasons=availableSeasons.map(s=>
-  `<option value="${escapeHTML(s)}" ${s===selectedSeason?'selected':''}>${escapeHTML(s)}</option>`
- ).join('');
+ const reading=person.reading||'読み方未登録';
+ const age=person.birthday?calculateAge(person.birthday):'';
+ const birthday=person.birthday||'';
 
- const archive=safeUrl(person.streamArchive);
+ const readingMeta=[
+  reading,
+  age,
+  birthday
+ ].filter(Boolean).join(' / ');
+
+ document.getElementById('detailBack').setAttribute('onclick','goBackFromPerson()');
 
  document.getElementById('detailContent').innerHTML=`
   <div class="detail-shell">
-
    <div class="detail-head">
     <h2>${escapeHTML(person.name)}</h2>
-    <div class="sub">${escapeHTML(person.reading||'読み方未登録')}</div>
+    <div class="sub">${escapeHTML(readingMeta)}</div>
    </div>
 
    <section class="detail-section">
     <h3>PROFILE</h3>
-
     <div class="profile-grid">
      <div class="profile-item">
       <div class="profile-label">TEAM</div>
       <div class="profile-value">${teamName}</div>
      </div>
-     <div class="profile-item">
-      <div class="profile-label">CATEGORY</div>
-      <div class="profile-value">${escapeHTML(person.category||category)}</div>
-     </div>
-     <div class="profile-item">
-      <div class="profile-label">DUTIES</div>
-      <div class="profile-value">${duties.length?duties.map(escapeHTML).join(' / '):'未登録'}</div>
-     </div>
-
-     <div class="profile-divider"></div>
 
      <div class="profile-item">
-      <div class="profile-label">AGE</div>
-      <div class="profile-value">${escapeHTML(calculateAge(person.birthday))}</div>
+      <div class="profile-label">POSITION</div>
+      <div class="profile-value">${positionValue}</div>
      </div>
-     <div class="profile-item">
-      <div class="profile-label">BIRTHDAY</div>
-      <div class="profile-value">${escapeHTML(person.birthday||'未登録')}</div>
-     </div>
+
      <div class="profile-item">
       <div class="profile-label">BLOOD TYPE</div>
       <div class="profile-value">${escapeHTML(person.bloodType||'未登録')}</div>
      </div>
+
+     <div class="profile-item">
+      <div class="profile-label">MBTI / LOVE MBTI</div>
+      <div class="profile-value">
+       ${escapeHTML(person.mbti||'未登録')} / ${escapeHTML(person.loveMbti||'未登録')}
+      </div>
+     </div>
     </div>
    </section>
 
    <section class="detail-section">
-    <h3>CAREER / TEAM HISTORY</h3>
-    <div class="history-list">${renderHistory(person)}</div>
+    <h3>経歴</h3>
+    <div class="career-list">${renderCareer(person)}</div>
    </section>
 
    <section class="detail-section">
-    <h3>COMPETITIVE RECORD</h3>
-    <div style="margin-bottom:16px">
-     <div class="profile-label">SEASON</div>
-     <select class="record-season" onchange="selectedSeason=this.value;renderCompetitiveRecordById('${escapeHTML(person.id)}')">
-      ${seasons}
-     </select>
+    <h3>受賞実績</h3>
+    <div class="award-list">${renderAwards(person)}</div>
+   </section>
+
+   <section class="detail-section">
+    <h3>PLAYER DATA</h3>
+    <div class="player-data-links">
+     <button class="player-data-link" onclick="showPlayerMatchData('${escapeHTML(person.id)}')">
+      <span>試合データ</span><span>↗</span>
+     </button>
+     <button class="player-data-link" onclick="showPlayerArchive('${escapeHTML(person.id)}')">
+      <span>配信アーカイブ</span><span>↗</span>
+     </button>
     </div>
-    <div id="competitiveContent"></div>
    </section>
 
    <section class="detail-section">
@@ -783,24 +946,225 @@ function showPerson(id){
      ${socialHTML||'<div class="empty">SNSは未登録です。</div>'}
     </div>
    </section>
-
-   <section class="detail-section">
-    <h3>STREAM ARCHIVES</h3>
-    ${archive
-     ?`<a class="social-link" href="${escapeHTML(archive)}" target="_blank" rel="noopener noreferrer"><span class="social-name">配信アーカイブを見る</span><span class="social-arrow">↗</span></a>`
-     :'<div class="empty">配信アーカイブは未登録です。</div>'}
-   </section>
-
   </div>
  `;
 
- renderCompetitiveRecord(person);
  go('detail');
 }
 
-function renderCompetitiveRecordById(id){
+
+/* =====================================
+   相関図データ・保存
+   ===================================== */
+
+/*
+ relationshipsの初期データを登録する場合は、次の形式で追加。
+
+ {personId:'atto',label:'仲が良い'}
+
+ 例：
+ Nyanのデータに relationships:[
+  {personId:'atto',label:'仲が良い'},
+  {personId:'takakou',label:'チームメイト'}
+ ] を追加する。
+
+ 画面から追加した関係性はブラウザ内に保存される。
+*/
+
+const RELATIONSHIP_STORAGE_KEY='iv_esports_relationships_v1';
+
+function loadRelationshipData(){
+ try{
+  return JSON.parse(localStorage.getItem(RELATIONSHIP_STORAGE_KEY)||'{}');
+ }catch(e){
+  return {};
+ }
+}
+
+let relationshipData=loadRelationshipData();
+
+function saveRelationshipData(){
+ try{
+  localStorage.setItem(RELATIONSHIP_STORAGE_KEY,JSON.stringify(relationshipData));
+ }catch(e){
+  alert('保存できませんでした。ブラウザの保存設定を確認してください。');
+ }
+}
+
+function getRelationships(person){
+ const saved=relationshipData[person.id];
+ if(Array.isArray(saved))return saved;
+ return Array.isArray(person.relationships)?person.relationships:[];
+}
+
+function renderRelationshipPlayers(){
+ const people=getAllRegisteredPeople()
+  .slice()
+  .sort((a,b)=>a.name.localeCompare(b.name));
+
+ document.getElementById('relationshipPlayerList').innerHTML=
+  people.length
+   ?`<div class="names">${people.map(p=>`
+      <div class="person">
+       <button onclick="showRelationship('${escapeHTML(p.id)}')">
+        <span class="person-name">${escapeHTML(p.name)}</span>
+        ${p.reading?`<span class="person-reading">${escapeHTML(p.reading)}</span>`:''}
+       </button>
+       <span class="role">${escapeHTML(p.category||'選手')}</span>
+      </div>
+     `).join('')}</div>`
+   :'<div class="empty">選手がまだ登録されていません。</div>';
+}
+
+function showRelationship(id){
  const result=findPerson(id);
- if(result)renderCompetitiveRecord(result.person);
+ if(!result)return;
+
+ const person=result.person;
+ const relations=getRelationships(person);
+ const people=getAllRegisteredPeople();
+ const count=relations.length;
+
+ let lineHTML='';
+ let nodeHTML='';
+ let labelHTML='';
+
+ const centerX=300,centerY=180;
+ const radiusX=215,radiusY=125;
+
+ relations.forEach((rel,index)=>{
+  const target=findPerson(rel.personId);
+  if(!target)return;
+
+  const angle=(-Math.PI/2)+(Math.PI*2*index/Math.max(count,1));
+  const x=centerX+Math.cos(angle)*radiusX;
+  const y=centerY+Math.sin(angle)*radiusY;
+
+  lineHTML+=`<line class="network-line" x1="${centerX}" y1="${centerY}" x2="${x}" y2="${y}"/>`;
+
+  nodeHTML+=`
+   <button class="network-person"
+    style="left:${x/6}px;top:${y/3.6}%"
+    onclick="showRelationship('${escapeHTML(target.person.id)}')">
+    ${escapeHTML(target.person.name)}
+   </button>
+  `;
+
+  const labelX=centerX+(x-centerX)*.53;
+  const labelY=centerY+(y-centerY)*.53;
+
+  labelHTML+=`
+   <span class="network-label" style="left:${labelX/6}px;top:${labelY/3.6}%">
+    ${escapeHTML(rel.label||'関係あり')}
+   </span>
+  `;
+ });
+
+ const options=people
+  .filter(p=>p.id!==person.id&&!relations.some(r=>r.personId===p.id))
+  .sort((a,b)=>a.name.localeCompare(b.name))
+  .map(p=>`<option value="${escapeHTML(p.id)}">${escapeHTML(p.name)}</option>`)
+  .join('');
+
+ document.getElementById('detailBack').setAttribute('onclick',"go('relationships')");
+
+ document.getElementById('detailContent').innerHTML=`
+  <div class="detail-shell">
+   <div class="detail-head">
+    <div class="eyebrow">PLAYER RELATIONSHIPS</div>
+    <h2>${escapeHTML(person.name)}</h2>
+    <div class="sub">個人相関図</div>
+   </div>
+
+   <section class="detail-section">
+    <h3>RELATIONSHIP MAP</h3>
+    <p class="relationship-intro">中央の選手を中心に、関係のある選手を表示しています。周囲の選手を押すと、その選手の相関図に移動します。</p>
+
+    <div class="network">
+     <svg viewBox="0 0 600 360" preserveAspectRatio="none">
+      ${lineHTML}
+     </svg>
+     <div class="network-center">${escapeHTML(person.name)}</div>
+     ${nodeHTML}
+     ${labelHTML}
+    </div>
+
+    ${count===0?'<div class="empty">まだ関係性が登録されていません。</div>':''}
+   </section>
+
+   <section class="detail-section">
+    <h3>RELATIONSHIP EDITOR</h3>
+    <div class="relationship-list">
+     ${relations.length?relations.map((rel,index)=>{
+      const target=findPerson(rel.personId);
+      return `
+       <div class="relationship-item">
+        <strong>${escapeHTML(target?.person.name||'未登録の選手')}</strong>
+        <span>— ${escapeHTML(rel.label||'関係あり')}</span>
+        <button class="remove-button" onclick="removeRelationship('${escapeHTML(person.id)}',${index})">削除</button>
+       </div>
+      `;
+     }).join(''):'<div class="empty">登録された関係性はありません。</div>'}
+    </div>
+
+    <div class="relationship-form">
+     <select id="relationshipTarget">
+      <option value="">選手を選択</option>
+      ${options}
+     </select>
+     <input id="relationshipLabel" placeholder="関係性（例：仲が良い）">
+     <button class="small-button" onclick="addRelationship('${escapeHTML(person.id)}')">追加する</button>
+    </div>
+    <p class="save-note">追加・削除した関係性は、このブラウザに保存されます。同じブラウザで開いたときに反映されます。</p>
+   </section>
+  </div>
+ `;
+
+ go('detail');
+}
+
+function addRelationship(personId){
+ const targetId=document.getElementById('relationshipTarget')?.value;
+ const label=document.getElementById('relationshipLabel')?.value.trim();
+
+ if(!targetId){
+  alert('関係する選手を選択してください。');
+  return;
+ }
+
+ if(!label){
+  alert('関係性を入力してください。');
+  return;
+ }
+
+ const person=findPerson(personId);
+ const target=findPerson(targetId);
+ if(!person||!target)return;
+
+ if(!relationshipData[personId]){
+  relationshipData[personId]=getRelationships(person.person).slice();
+ }
+
+ relationshipData[personId].push({
+  personId:targetId,
+  label:label
+ });
+
+ saveRelationshipData();
+ showRelationship(personId);
+}
+
+function removeRelationship(personId,index){
+ const result=findPerson(personId);
+ if(!result)return;
+
+ if(!relationshipData[personId]){
+  relationshipData[personId]=getRelationships(result.person).slice();
+ }
+
+ relationshipData[personId].splice(index,1);
+ saveRelationshipData();
+ showRelationship(personId);
 }
 
 
