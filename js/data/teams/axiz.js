@@ -17,8 +17,8 @@ const axizTeam = {
     activities:[
      {period:'不明',description:'ALC_Nyodo'},
      {period:'2019.12-2020.8',description:'DT_Nyou'},
-     {period:'2020.9-2021.5',description:'Rs_Nyado,Rs_Nyan'},
-     {period:'2021.5-',description:'AXZ_Nyan,AXIZ_Nyan'}
+     {period:'2020.9-2021.5',description:'Rs_Nyado / Rs_Nyan'},
+     {period:'2021.5-',description:'AXZ_Nyan / AXIZ_Nyan'}
     ],
     career:[
      {period:'2022.7',description:'Identity V Japan League 2022 Summer / ベスト8'},
