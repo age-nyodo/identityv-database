@@ -3,14 +3,15 @@ const axizTeam = {
   players:[
    {
     id:'nyan',name:'Nyan',reading:'にゃん',
-    duties:['粘着','サブ救助','解読'],
+    duties:['リーダー','粘着','サブ救助'],
     category:'サバイバー',
-    position:'サバイバー / リーダー',
+    position:'サバイバー',
     rosterRole:'リーダー',
-    characters:['弓使い','呪術師','骨董商','オフェンス','闘牛士'],
+    characters:['弓使い','呪術師','骨董商','闘牛士','空軍','オフェンス'],
     birthday:'2001.9.28',bloodType:'B',mbti:'ESTP-T',loveMbti:'FAPO',
     information:[
-     {label:'ファンマーク',value:'😼'}
+     {label:'ファンマーク',value:'😼'},
+     {label:'ファンアートタグ',value:'#にゃーと'}
     ],
     teamStart:'2021/7',
     activities:[
