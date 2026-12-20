@@ -5,11 +5,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IdentityV Esports データベース</title>
+
 <style>
 :root{--navy:#142b4a;--ink:#17263b;--muted:#7b8797;--line:#e5eaf0;--pale:#f5f7fa;--white:#fff;--blue:#315b89}
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif}
-button,input{font:inherit}
+button,input,select{font:inherit}
 button{cursor:pointer}
 header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,6vw,88px);position:sticky;top:0;background:#fffffff2;backdrop-filter:blur(10px);z-index:5}
 .brand{font-size:20px;font-weight:800;letter-spacing:.11em;color:var(--navy)}
@@ -64,15 +65,24 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
 .detail{border:1px solid var(--line);padding:26px;margin-top:24px}
 .detail h2{margin:0;color:var(--navy);letter-spacing:.08em}
 .detail .sub{color:#97a2b0;font-size:11px;margin-top:6px}
-.detail h3{font-size:11px;letter-spacing:.13em;color:#7e8b9b;margin:24px 0 8px}
+.detail h3{font-size:11px;letter-spacing:.13em;color:#7e8b9b;margin:28px 0 10px}
 .detail p{font-size:13px;color:#526176;line-height:1.8}
 .profile-row{padding:13px 0;border-bottom:1px solid #eef1f5}
 .profile-label{font-size:9px;color:#9aa5b2;letter-spacing:.12em;margin-bottom:6px}
-.profile-value{font-size:13px;color:#526176}
+.profile-value{font-size:13px;color:#526176;line-height:1.8}
 .inline-link{border:0;background:none;padding:0;color:#315b89;font:inherit}
 .inline-link:hover{text-decoration:underline}
 .footer{border-top:1px solid var(--line);margin-top:70px;padding-top:20px;color:#a2acb8;font-size:9px;letter-spacing:.12em;display:flex;justify-content:space-between}
 .empty{padding:35px 0;color:#9aa4b1;font-size:12px}
+.season-select{border:1px solid var(--line);background:#fff;color:#526176;padding:10px 12px;border-radius:3px;font-size:12px;min-width:150px}
+.record-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.record-card{border:1px solid var(--line);padding:16px 13px;min-height:90px}
+.record-card .profile-label{line-height:1.5}
+.record-number{font-size:19px;color:var(--navy);font-weight:700;margin-top:9px}
+.social-list{display:flex;flex-direction:column;gap:0}
+.social-link{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid #eef1f5;color:#315b89;text-decoration:none;font-size:13px}
+.social-link:hover{text-decoration:underline}
+.social-link span:last-child{color:#aab4c0}
 @media(max-width:650px){
  header{padding:0 18px;height:66px}
  nav{gap:12px}
@@ -85,6 +95,7 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
  .fullname{font-size:10px}
  .sectionhead{margin-top:32px}
  .detail{padding:20px}
+ .record-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -173,7 +184,7 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
 
 <div class="footer">
  <span>IdentityV Esports データベース</span>
- <span>PROTOTYPE 0.3</span>
+ <span>PROTOTYPE 0.4</span>
 </div>
 
 </main>
@@ -182,18 +193,21 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
 
 /* =====================================
    チーム・選手データ
-   =====================================
 
-   選手やスタッフを追加するときは、
-   この部分のデータを書き換えてください。
+   選手を追加・編集するときはここを書き換えます。
 
+   id：内部管理用ID
    name：選手名
    reading：読み方
    category：サバイバー / ハンター
-   duties：担当職種・役割
-   aliases：別名
-   birthday：生年月日
-*/
+   duties：職種・役割
+   birthday：誕生日（YYYY/M/D）
+   bloodType：血液型
+   teamHistory：過去の所属チームと期間
+   competitiveRecords：大会・シーズンごとの成績
+   socials：SNSアカウント
+   streamArchive：配信アーカイブURL
+   ===================================== */
 
 const teams = [
 
@@ -288,12 +302,41 @@ const teams = [
     reading:'にゃん',
     duties:[],
     category:'サバイバー',
+    birthday:'2001/9/28',
+    bloodType:'',
     aliases:[
      {name:'Nyoudou',reading:'尿道'},
      {name:'Nyodo',reading:'にょど'},
      {name:'Nyado',reading:'にゃど'}
     ],
-    birthday:'2001/9/28'
+
+    /* 過去の所属チームと期間
+       例：
+       {team:'DT',period:'2020/1〜2020/12'}
+       {team:'ALC',period:'2021/1〜2021/6'}
+       {team:'Rs',period:'2021/7〜'}
+    */
+    teamHistory:[],
+
+    /* シーズンごとの大会成績
+       例：
+       {
+        season:'2026秋季',
+        tournaments:['秋季IJL'],
+        averageKite:'120秒',
+        averageFirstKite:'80秒',
+        averageEscapeRate:'60%'
+       }
+    */
+    competitiveRecords:[],
+
+    socials:{
+     twitter:'',
+     youtube:'',
+     instagram:'',
+     mirrativ:''
+    },
+    streamArchive:''
    },
    {
     id:'atto',
@@ -398,12 +441,31 @@ const teams = [
 const retired = [];
 
 
+/* 大会シーズン一覧
+   新しいシーズンを追加するときはここに追記 */
+const availableSeasons = [
+ '2026秋季',
+ '2026夏季',
+ '2026春季',
+ '2025秋季',
+ '2025夏季',
+ '2025春季',
+ '2024秋季',
+ '2024夏季',
+ '2024春季',
+ '2023秋季',
+ '2023夏季',
+ '2023春季'
+];
+
+
 /* =====================================
    ページ管理
    ===================================== */
 
 let currentTab='active';
 let lastPage='players';
+let selectedSeason='2026秋季';
 
 function go(id,btn){
 
@@ -512,6 +574,49 @@ function personSearchText(person){
   aliases
  ].join(' ').toLowerCase();
 
+}
+
+
+/* 年齢を誕生日から自動計算 */
+
+function calculateAge(birthday){
+
+ if(!birthday)return '未登録';
+
+ const match=String(birthday).match(/^(\d{4})[/-](\d{1,2})[/-](\d{1,2})$/);
+ if(!match)return '未登録';
+
+ const year=Number(match[1]);
+ const month=Number(match[2]);
+ const day=Number(match[3]);
+
+ const today=new Date();
+ let age=today.getFullYear()-year;
+
+ const birthdayThisYear=new Date(today.getFullYear(),month-1,day);
+
+ if(today<birthdayThisYear)age--;
+
+ if(age<0)return '未登録';
+
+ return age+'歳';
+}
+
+
+/* URLの安全確認 */
+
+function safeUrl(url){
+
+ if(!url)return '';
+
+ try{
+  const parsed=new URL(url);
+  if(parsed.protocol==='https:'||parsed.protocol==='http:'){
+   return parsed.href;
+  }
+ }catch(e){}
+
+ return '';
 }
 
 
@@ -681,6 +786,49 @@ function showTeam(id){
 
 
 /* =====================================
+   大会成績表示
+   ===================================== */
+
+function renderCompetitiveRecord(personId){
+
+ const result=findPerson(personId);
+ if(!result)return;
+
+ const person=result.person;
+ const records=person.competitiveRecords||[];
+
+ const record=records.find(r=>r.season===selectedSeason);
+
+ const tournaments=record&&record.tournaments&&record.tournaments.length
+  ?record.tournaments.map(x=>`<div class="profile-row"><div class="profile-value">${escapeHTML(x)}</div></div>`).join('')
+  :'<div class="profile-value">未登録</div>';
+
+ const metrics=[
+  {label:'AVERAGE KITE',value:record?.averageKite},
+  {label:'AVERAGE FIRST KITE',value:record?.averageFirstKite},
+  {label:'AVERAGE ESCAPE RATE',value:record?.averageEscapeRate}
+ ];
+
+ document.getElementById('tournamentList').innerHTML=tournaments;
+
+ document.getElementById('recordMetrics').innerHTML=
+  metrics.map(m=>`
+   <div class="record-card">
+    <div class="profile-label">${escapeHTML(m.label)}</div>
+    <div class="record-number">${escapeHTML(m.value||'未登録')}</div>
+   </div>
+  `).join('');
+}
+
+
+function changeSeason(personId,value){
+
+ selectedSeason=value;
+ renderCompetitiveRecord(personId);
+}
+
+
+/* =====================================
    個人紹介ページ
    ===================================== */
 
@@ -703,7 +851,7 @@ function showPerson(id){
 
  const teamName=team
   ?`<button class="inline-link" onclick="showTeam('${escapeHTML(team.id)}')">${escapeHTML(team.id)}</button>`
-  :'引退選手';
+  :'未登録';
 
  const aliases=person.aliases||[];
 
@@ -718,6 +866,41 @@ function showPerson(id){
    `).join('')
   :'<div class="profile-value">未登録</div>';
 
+ const teamHistory=person.teamHistory||[];
+
+ const historyHTML=teamHistory.length
+  ?teamHistory.map(h=>`
+    <div class="profile-row">
+     <div class="profile-value">
+      <strong>${escapeHTML(h.team||'')}</strong>
+      <span style="color:#97a2b0;margin-left:8px">${escapeHTML(h.period||'')}</span>
+     </div>
+    </div>
+   `).join('')
+  :'<div class="profile-value">未登録</div>';
+
+ const socials=person.socials||{};
+
+ const socialItems=[
+  {key:'twitter',label:'Twitter / X'},
+  {key:'youtube',label:'YouTube'},
+  {key:'instagram',label:'Instagram'},
+  {key:'mirrativ',label:'Mirrativ'}
+ ];
+
+ const socialHTML=socialItems.map(s=>{
+  const url=safeUrl(socials[s.key]);
+  return url
+   ?`<a class="social-link" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer"><span>${s.label}</span><span>↗</span></a>`
+   :`<div class="profile-row"><div class="profile-label">${s.label}</div><div class="profile-value">未登録</div></div>`;
+ }).join('');
+
+ const archiveUrl=safeUrl(person.streamArchive);
+
+ const seasons=availableSeasons.map(s=>
+  `<option value="${escapeHTML(s)}" ${s===selectedSeason?'selected':''}>${escapeHTML(s)}</option>`
+ ).join('');
+
  document.getElementById('detailContent').innerHTML=`
 
   <div class="detail">
@@ -728,23 +911,13 @@ function showPerson(id){
    <h3>PROFILE</h3>
 
    <div class="profile-row">
-    <div class="profile-label">NAME</div>
-    <div class="profile-value">${escapeHTML(person.name)}</div>
-   </div>
-
-   <div class="profile-row">
-    <div class="profile-label">READING</div>
-    <div class="profile-value">${escapeHTML(reading)}</div>
+    <div class="profile-label">TEAM</div>
+    <div class="profile-value">${teamName}</div>
    </div>
 
    <div class="profile-row">
     <div class="profile-label">CATEGORY</div>
     <div class="profile-value">${escapeHTML(category)}</div>
-   </div>
-
-   <div class="profile-row">
-    <div class="profile-label">TEAM</div>
-    <div class="profile-value">${teamName}</div>
    </div>
 
    <div class="profile-row">
@@ -756,12 +929,20 @@ function showPerson(id){
     </div>
    </div>
 
-   ${person.birthday?`
-    <div class="profile-row">
-     <div class="profile-label">BIRTHDAY</div>
-     <div class="profile-value">${escapeHTML(person.birthday)}</div>
-    </div>
-   `:''}
+   <div class="profile-row">
+    <div class="profile-label">AGE</div>
+    <div class="profile-value">${escapeHTML(calculateAge(person.birthday))}</div>
+   </div>
+
+   <div class="profile-row">
+    <div class="profile-label">BIRTHDAY</div>
+    <div class="profile-value">${escapeHTML(person.birthday||'未登録')}</div>
+   </div>
+
+   <div class="profile-row">
+    <div class="profile-label">BLOOD TYPE</div>
+    <div class="profile-value">${escapeHTML(person.bloodType||'未登録')}</div>
+   </div>
 
    ${aliases.length?`
     <h3>ALIASES</h3>
@@ -769,17 +950,38 @@ function showPerson(id){
    `:''}
 
    <h3>TEAM HISTORY</h3>
-   <p>所属チーム・所属期間を掲載する予定です。</p>
+   ${historyHTML}
 
    <h3>COMPETITIVE RECORD</h3>
-   <p>大会出場履歴・戦績を掲載する予定です。</p>
 
-   <h3>RELATED ARCHIVES</h3>
-   <p>配信・動画・SNS投稿などを掲載する予定です。</p>
+   <div class="profile-row">
+    <div class="profile-label">SEASON</div>
+    <select class="season-select" onchange="changeSeason('${escapeHTML(person.id)}',this.value)">
+     ${seasons}
+    </select>
+   </div>
+
+   <div class="profile-row">
+    <div class="profile-label">TOURNAMENTS / APPEARANCES</div>
+    <div id="tournamentList"></div>
+   </div>
+
+   <div class="record-grid" id="recordMetrics"></div>
+
+   <h3>SNS ACCOUNTS</h3>
+   <div class="social-list">
+    ${socialHTML}
+   </div>
+
+   <h3>STREAM ARCHIVES</h3>
+   ${archiveUrl
+    ?`<a class="social-link" href="${escapeHTML(archiveUrl)}" target="_blank" rel="noopener noreferrer"><span>配信アーカイブを見る</span><span>↗</span></a>`
+    :'<div class="profile-value">未登録</div>'}
 
   </div>
  `;
 
+ renderCompetitiveRecord(person.id);
  go('detail');
 }
 
