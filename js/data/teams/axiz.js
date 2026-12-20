@@ -1,1 +1,93 @@
-
+const axizTeam = {
+  id:'AXIZ',name:'AXIZ WAVE',
+  players:[
+   {
+    id:'nyan',name:'Nyan',reading:'にゃん',
+    duties:['粘着','サブ救助','解読'],
+    category:'サバイバー',
+    position:'サバイバー / リーダー',
+    rosterRole:'リーダー',
+    characters:['弓使い','呪術師','骨董商','オフェンス','闘牛士'],
+    birthday:'2001.9.28',bloodType:'B',mbti:'ESTP-T',loveMbti:'FAPO',
+    information:[
+     {label:'ファンマーク',value:'😼'}
+    ],
+    teamStart:'2021/7',
+    activities:[
+     {period:'不明',description:'ALC_Nyodo'},
+     {period:'2019.12-2020.8',description:'DT_Nyou'},
+     {period:'2020.9-2021.5',description:'Rs_Nyado,Rs_Nyan'},
+     {period:'2021.5-',description:'AXZ_Nyan,AXIZ_Nyan'}
+    ],
+    career:[
+     {period:'2022.7',description:'Identity V Japan League 2022 Summer / ベスト8'},
+     {period:'2022.12',description:'Identity V Japan League 2022 Fall / 7位'},
+     {period:'2023.5',description:'Call of Abyss Ⅵ / ベスト12'},
+     {period:'2023.7',description:'Identity V Japan League 2023 Summer / 6位'},
+     {period:'2023.9',description:'Identity V Stellaris Challenge 日本代表選出 / 準優勝'},
+     {period:'2023.12',description:'Identity V Japan League 2023 Fall / 7位'},
+     {period:'2024.5',description:'Call of Abyss Ⅶ / ベスト8'},
+     {period:'2024.7',description:'Identity V Japan League 2024 Summer / 5位'},
+     {period:'2024.12',description:'Identity V Japan League 2024 Fall / 優勝'},
+     {period:'2025.5',description:'Call of Abyss Ⅷ / 3位'},
+     {period:'2025.7',description:'Identity V Japan League 2025 Summer / 3位'},
+     {period:'2025.12',description:'Identity V Japan League 2025 fall / 3位'},
+     {period:'2026.5',description:'Call of the Abyss Ⅸ / ベスト8'},
+     {period:'2026.8',description:'Identity V Japan League 2026 Summer / 4位'}
+    ],
+    awards:[
+     {period:'2023.9',description:'第五人格4周年 / 人気サバイバー'},
+     {period:'2025.7',description:'Identity V Japan League 2025 Summer / 最優秀サバイバー賞'}
+    ],
+    streamArchive:'',
+    socials:{
+     x:'https://x.com/nyan_desu_?s=21',
+     xSub:'https://x.com/nyansabu_?s=21',
+     youtube:'https://youtube.com/@nyan_3150?si=pNgJ3RPn4JpukEhA',
+     tiktok:'https://www.tiktok.com/@berowow_?_r=1&_t=ZS-9CNnOVlVQg8',
+     instagram:'https://www.instagram.com/nyan_3150?lqvp=MWVhNjc3OXYxamwzNQ==',
+     mirrativ:'9797309'
+    }
+   },
+   {
+    id:'atto',name:'Atto',reading:'あっと',
+    duties:['司令塔','サブ救助','補助'],
+    category:'サバイバー',
+    characters:['占い師','探鉱者','幸運児','幻灯師','泣きピエロ','マイムアーティスト'],
+    birthday:'2002.9.30',bloodType:'A',mbti:'ISTJ',loveMbti:'不明',
+    career:[
+     {period:'2022.7',description:'Identity V Japan League 2022 Summer / ベスト8'},
+     {period:'2022.12',description:'Identity V Japan League 2022 Fall / 7位'},
+     {period:'2023.5',description:'Call of Abyss Ⅵ / ベスト12'},
+     {period:'2023.7',description:'Identity V Japan League 2023 Summer / 6位'},
+     {period:'2023.12',description:'Identity V Japan League 2023 Fall / 7位'},
+     {period:'2024.5',description:'Call of Abyss Ⅶ / ベスト8'},
+     {period:'2024.7',description:'Identity V Japan League 2024 Summer / 5位'},
+     {period:'2024.12',description:'Identity V Japan League 2024 Fall / 優勝'},
+     {period:'2025.5',description:'Call of Abyss Ⅷ / 3位'},
+     {period:'2025.7',description:'Identity V Japan League 2025 Summer / 3位'},
+     {period:'2025.12',description:'Identity V Japan League 2025 fall / 3位'},
+     {period:'2026.5',description:'Call of the Abyss Ⅸ / ベスト8'},
+     {period:'2026.8',description:'Identity V Japan League 2026 Summer / 4位'}
+    ],
+    awards:[],streamArchive:'',
+    socials:{
+     x:'https://x.com/_yuker_?s=11',
+     xSub:'https://x.com/atto___sub?s=11',
+     youtube:'https://youtube.com/channel/UC4OZUpnuzQ5uj-_4hshnwEQ?si=9V-U80MQnbJRQuY2'
+    }
+   },
+   {id:'takakou',name:'Takakou',reading:'たかこう',duties:[],category:'サバイバー'},
+   {id:'zuter',name:'zuter',reading:'ずーたー',duties:[],category:'サバイバー'},
+   {id:'monop',name:'monoP',reading:'ものぴー',duties:[],category:'サバイバー'},
+   {id:'toma',name:'Toma',reading:'とま',duties:[],category:'ハンター'},
+   {id:'kakiri',name:'Kakiri',reading:'かきり',duties:[],category:'ハンター'}
+  ],
+  coaches:[{id:'toki',name:'Toki',reading:'とき',duties:[],category:'コーチ'}],
+  managers:[{id:'lim',name:'Lim',reading:'りむ',duties:[],category:'マネージャー'}],
+  formerPlayers:[
+   {id:'tuna',name:'TuNa',reading:'',duties:[],category:'サバイバー'},
+   {id:'takoyaki',name:'Takoyaki',reading:'',duties:[],category:'サバイバー'}
+  ],
+  history:[],records:[]
+ };
