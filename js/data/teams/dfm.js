@@ -10,7 +10,7 @@ const dfmTeam = {
     characters:['幻灯師','レディファウロ','作曲家','闘牛士'],
     age:'23',birthday:'2003.5.14',bloodType:'A',mbti:'ISFP',loveMbti:'不明',
     information:[
-     {label:'ファンマーク',value:'🚀'}
+     {label:'ファンマーク',value:'🚀'},
      {label:'ファンアートタグ',value:'#あっぺいんと'}
     ],
     activities:[
