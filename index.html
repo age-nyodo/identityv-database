@@ -36,9 +36,7 @@ nav .search-nav{
 }
 main{max-width:1120px;margin:auto;padding:58px 28px 100px}
 .hero{padding:44px 0 52px;border-bottom:1px solid var(--line)}
-.eyebrow{font-size:10px;letter-spacing:.22em;color:#8995a5;font-weight:700}
 .hero h1{font-size:clamp(32px,5vw,54px);letter-spacing:.045em;color:var(--navy);margin:16px 0 10px}
-.hero p{font-size:13px;color:#748196;letter-spacing:.04em;margin:0}
 .searchwrap{margin-top:30px;max-width:650px;position:relative}
 .searchwrap span{position:absolute;left:17px;top:14px;color:#8390a0}
 .searchwrap input{
@@ -100,9 +98,7 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
  white-space:nowrap;margin-left:12px;padding:5px 9px;
  border:1px solid #d5e0ec;border-radius:2px;background:#edf3f9
 }
-.role.leader{
- color:#fff;background:var(--navy);border-color:var(--navy)
-}
+.role.leader{color:#fff;background:var(--navy);border-color:var(--navy)}
 
 /* チーム一覧 */
 .teamlist{max-width:720px;margin:20px auto 0;border-top:1px solid var(--line)}
@@ -121,8 +117,10 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
 }
 .detail-head h2{margin:0;font-size:30px;letter-spacing:.04em}
 .detail-head .sub{color:#c2cfdd;font-size:12px;margin-top:7px}
-.person-heading{
- display:flex;align-items:center;flex-wrap:wrap;gap:10px
+.person-heading{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.person-profile-title{
+ font-size:11px;letter-spacing:.15em;color:#c2cfdd;
+ margin-bottom:10px;font-weight:700
 }
 .detail-section{
  margin-top:18px;border:1px solid var(--line);
@@ -160,12 +158,8 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
  border-bottom:1px solid #eef1f5;min-width:0
 }
 .profile-item:last-child{border-bottom:0}
-.profile-label{
- font-size:10px;color:#98a4b2;letter-spacing:.13em;margin-bottom:0
-}
-.profile-value{
- font-size:13px;color:#405168;line-height:1.7;overflow-wrap:anywhere
-}
+.profile-label{font-size:10px;color:#98a4b2;letter-spacing:.13em;margin-bottom:0}
+.profile-value{font-size:13px;color:#405168;line-height:1.7;overflow-wrap:anywhere}
 .profile-value a{color:var(--blue);text-decoration:none}
 .profile-value a:hover{text-decoration:underline}
 
@@ -202,6 +196,9 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
 }
 .award-period{color:#8b98a8;white-space:nowrap}
 .award-description{color:#405168;overflow-wrap:anywhere}
+.achievement-divider{
+ height:1px;background:var(--line);margin:17px 0
+}
 .history-list{display:flex;flex-direction:column}
 .history-item{
  display:grid;grid-template-columns:115px 1fr;gap:15px;
@@ -270,9 +267,7 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
  left:50%;top:50%;background:var(--navy);color:white;
  font-weight:750;min-width:100px;z-index:2
 }
-.network-person{
- background:#edf3f9;color:#24476e;border:1px solid #cbd8e6;z-index:2
-}
+.network-person{background:#edf3f9;color:#24476e;border:1px solid #cbd8e6;z-index:2}
 .network-label{
  position:absolute;transform:translate(-50%,-50%);
  font-size:9px;color:#71839a;background:#fff;
@@ -287,9 +282,7 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
 }
 .relationship-item strong{color:var(--navy)}
 .relationship-item small{color:#8b98a8;margin-left:auto}
-.relationship-form{
- display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:12px
-}
+.relationship-form{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:12px}
 .relationship-form select,.relationship-form input{
  min-width:0;width:100%;padding:10px;border:1px solid var(--line);
  border-radius:3px;background:white;color:#526176;font-size:11px
@@ -299,9 +292,7 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
  padding:9px 13px;border-radius:3px;font-size:11px
 }
 .small-button:hover{background:#edf3f9}
-.remove-button{
- border:0;background:none;color:#a0aab6;font-size:11px;padding:5px
-}
+.remove-button{border:0;background:none;color:#a0aab6;font-size:11px;padding:5px}
 .remove-button:hover{color:#b45c5c}
 .save-note{font-size:10px;color:#9aa4b1;margin-top:10px;line-height:1.7}
 
@@ -319,7 +310,6 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
  font-size:11px;letter-spacing:.08em;transition:.18s
 }
 .submission-button:hover{background:#24466e;border-color:#24466e}
-
 .footer{
  border-top:1px solid var(--line);margin-top:70px;padding-top:20px;
  color:#a2acb8;font-size:9px;letter-spacing:.12em;
@@ -376,9 +366,7 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
 <main>
 <section id="home" class="view active">
  <div class="hero">
-  <div class="eyebrow">JAPAN IDENTITY V ESPORTS DATABASE</div>
-  <h1>IdentityV Esports</h1>
-  <p>第五人格競技シーン データベース</p>
+  <h1>IdentityV Esports データベース</h1>
   <div class="searchwrap">
    <span>⌕</span>
    <input id="globalSearch" placeholder="選手名・チーム名・キーワードで検索" oninput="globalFind(this.value)">
@@ -407,9 +395,7 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
    いただいた情報は、内容や出典を確認したうえで反映します。<br>
    選手・チーム・大会に関する情報をお待ちしています。
   </div>
-  <a class="submission-button"
-     href="https://forms.gle/CiHiC6CXnLJ6RUWXA"
-     target="_blank" rel="noopener noreferrer">
+  <a class="submission-button" href="https://forms.gle/CiHiC6CXnLJ6RUWXA" target="_blank" rel="noopener noreferrer">
    情報を提供する <span>↗</span>
   </a>
  </div>
@@ -460,7 +446,6 @@ main{max-width:1120px;margin:auto;padding:58px 28px 100px}
 </main>
 
 <script>
-
 /* =====================================
    チーム・選手データ編集エリア
    ===================================== */
@@ -479,8 +464,7 @@ const teams=[
   ],
   coaches:[{id:'tai',name:'tai',reading:'',duties:[],category:'コーチ'}],
   managers:[{id:'hnzn',name:'HNZN',reading:'',duties:[],category:'マネージャー'}],
-  formerPlayers:[],
-  history:[],records:[]
+  formerPlayers:[],history:[],records:[]
  },
  {
   id:'AXIZ',name:'AXIZ WAVE',
@@ -492,10 +476,7 @@ const teams=[
     position:'サバイバー / リーダー',
     rosterRole:'リーダー',
     characters:['弓使い','呪術師','骨董商','オフェンス','闘牛士'],
-    birthday:'2001.9.28',
-    bloodType:'B',
-    mbti:'ESTP-T',
-    loveMbti:'FAPO',
+    birthday:'2001.9.28',bloodType:'B',mbti:'ESTP-T',loveMbti:'FAPO',
     teamStart:'2021/7',
     career:[
      {period:'2023.5',description:'Call of Abyss Ⅵ / ベスト12'},
@@ -525,13 +506,10 @@ const teams=[
    },
    {
     id:'atto',name:'Atto',reading:'あっと',
-    duties:['サブ救助','解読'],
+    duties:['司令塔','サブ救助','解読'],
     category:'サバイバー',
     characters:['占い師','探鉱者','幸運児','幻灯師','泣きピエロ','マイムアーティスト'],
-    birthday:'2002.9.30',
-    bloodType:'A',
-    mbti:'ISTJ',
-    loveMbti:'不明',
+    birthday:'2002.9.30',bloodType:'A',mbti:'ISTJ',loveMbti:'不明',
     career:[
      {period:'2023.5',description:'Call of Abyss Ⅵ / ベスト12'},
      {period:'2023.7',description:'Identity V Japan League 2023 Summer / 6位'},
@@ -545,8 +523,7 @@ const teams=[
      {period:'2026.5',description:'Call of the Abyss Ⅸ / ベスト8'},
      {period:'2026.8',description:'Identity V Japan League 2026 Summer / 4位'}
     ],
-    awards:[],
-    streamArchive:'',
+    awards:[],streamArchive:'',
     socials:{
      x:'https://x.com/_yuker_?s=11',
      xSub:'https://x.com/atto___sub?s=11',
@@ -559,12 +536,8 @@ const teams=[
    {id:'toma',name:'Toma',reading:'とま',duties:[],category:'ハンター'},
    {id:'kakiri',name:'Kakiri',reading:'かきり',duties:[],category:'ハンター'}
   ],
-  coaches:[
-   {id:'toki',name:'Toki',reading:'とき',duties:[],category:'コーチ'}
-  ],
-  managers:[
-   {id:'lim',name:'Lim',reading:'りむ',duties:[],category:'マネージャー'}
-  ],
+  coaches:[{id:'toki',name:'Toki',reading:'とき',duties:[],category:'コーチ'}],
+  managers:[{id:'lim',name:'Lim',reading:'りむ',duties:[],category:'マネージャー'}],
   formerPlayers:[
    {id:'tuna',name:'TuNa',reading:'',duties:[],category:'サバイバー'},
    {id:'takoyaki',name:'Takoyaki',reading:'',duties:[],category:'サバイバー'}
@@ -593,7 +566,6 @@ let personReturnTeamId='';
 function go(id,btn){
  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
  document.getElementById(id).classList.add('active');
-
  if(btn){
   document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
   btn.classList.add('active');
@@ -617,11 +589,8 @@ function focusGlobalSearch(){
 }
 
 function goBackFromPerson(){
- if(personReturnContext==='team'&&personReturnTeamId){
-  showTeam(personReturnTeamId);
- }else{
-  go('players');
- }
+ if(personReturnContext==='team'&&personReturnTeamId)showTeam(personReturnTeamId);
+ else go('players');
 }
 
 /* =====================================
@@ -655,10 +624,8 @@ function getAllRegisteredPeople(){
 }
 
 function personSearchText(person){
- return [
-  person.name,person.reading,person.category,person.position,
-  ...(person.duties||[]),...(person.characters||[])
- ].join(' ').toLowerCase();
+ return [person.name,person.reading,person.category,person.position,
+  ...(person.duties||[]),...(person.characters||[])].join(' ').toLowerCase();
 }
 
 function calculateAge(birthday){
@@ -685,7 +652,6 @@ function personButton(person,returnContext='players',teamId=''){
  const roles=person.rosterRole
   ?[person.rosterRole,person.category].filter(Boolean)
   :[person.category].filter(Boolean);
-
  return `
   <div class="person">
    <button onclick="showPerson('${escapeHTML(person.id)}','${returnContext}','${escapeHTML(teamId)}')">
@@ -711,45 +677,37 @@ function showTagResults(type,value){
    return false;
   })
   .sort((a,b)=>a.name.localeCompare(b.name));
-
  const grouped={};
-
  people.forEach(person=>{
   const result=findPerson(person.id);
   const teamName=result?.team?.id||'その他';
   if(!grouped[teamName])grouped[teamName]=[];
   grouped[teamName].push(person);
  });
-
  let html='';
-
- if(!people.length){
-  html='<div class="empty">該当する選手はまだ登録されていません。</div>';
- }else{
-  html=Object.keys(grouped).sort((a,b)=>a.localeCompare(b))
-   .map(teamName=>`
-    <div class="tag-result-group">
-     <div class="tag-result-title">${escapeHTML(teamName)}</div>
-     <div class="names">
-      ${grouped[teamName].map(person=>{
-       const result=findPerson(person.id);
-       return personButton(person,result?.team?'team':'players',result?.team?.id||'');
-      }).join('')}
-     </div>
+ if(!people.length)html='<div class="empty">該当する選手はまだ登録されていません。</div>';
+ else{
+  html=Object.keys(grouped).sort((a,b)=>a.localeCompare(b)).map(teamName=>`
+   <div class="tag-result-group">
+    <div class="tag-result-title">${escapeHTML(teamName)}</div>
+    <div class="names">
+     ${grouped[teamName].map(person=>{
+      const result=findPerson(person.id);
+      return personButton(person,result?.team?'team':'players',result?.team?.id||'');
+     }).join('')}
     </div>
-   `).join('');
+   </div>
+  `).join('');
  }
-
  document.getElementById('detailBack').setAttribute('onclick','goBackFromPerson()');
  document.getElementById('detailContent').innerHTML=`
   <div class="detail-shell">
    <div class="detail-head">
-    <div class="eyebrow">PLAYER TAG SEARCH</div>
     <h2>${escapeHTML(value)}</h2>
-    <div class="sub">${type==='duty'?'ポジション':'得意キャラクター'}で選手を検索</div>
+    <div class="sub">${type==='duty'?'職種':'得意キャラクター'}で選手を検索</div>
    </div>
    <section class="detail-section">
-    <h3>PLAYERS</h3>
+    <h3>選手一覧</h3>
     <div class="tag-result-list">${html}</div>
    </section>
   </div>
@@ -773,24 +731,18 @@ function renderPlayers(){
  const q=(document.getElementById('globalSearch')?.value||'').toLowerCase().trim();
  const filter=document.getElementById('teamFilter').value;
  let html='',count=0;
-
  if(currentTab==='retired'){
-  const list=retired.filter(p=>personSearchText(p).includes(q))
-   .sort((a,b)=>a.name.localeCompare(b.name));
+  const list=retired.filter(p=>personSearchText(p).includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
   count=list.length;
-  html=list.length
-   ?`<div class="roster-wrap"><div class="names">${list.map(p=>personButton(p,'players')).join('')}</div></div>`
-   :'<div class="empty">該当する選手はいません。</div>';
+  html=list.length?`<div class="roster-wrap"><div class="names">${list.map(p=>personButton(p,'players')).join('')}</div></div>`:'<div class="empty">該当する選手はいません。</div>';
  }else{
   html='<div class="roster-wrap">';
   teams.filter(t=>
    (!filter||t.id===filter)&&
-   (!q||t.id.toLowerCase().includes(q)||t.name.toLowerCase().includes(q)||
-    getAllPeople(t).some(p=>personSearchText(p).includes(q)))
+   (!q||t.id.toLowerCase().includes(q)||t.name.toLowerCase().includes(q)||getAllPeople(t).some(p=>personSearchText(p).includes(q)))
   ).sort((a,b)=>a.id.localeCompare(b.id)).forEach(t=>{
    const players=t.players.filter(p=>
-    !q||personSearchText(p).includes(q)||
-    t.id.toLowerCase().includes(q)||t.name.toLowerCase().includes(q)
+    !q||personSearchText(p).includes(q)||t.id.toLowerCase().includes(q)||t.name.toLowerCase().includes(q)
    ).slice().sort((a,b)=>a.name.localeCompare(b.name));
    if(!players.length)return;
    count+=players.length;
@@ -816,8 +768,7 @@ function renderTeams(){
  document.getElementById('teamList').innerHTML=
   [...teams].sort((a,b)=>a.id.localeCompare(b.id)).map(t=>`
    <button class="teamrow" onclick="showTeam('${escapeHTML(t.id)}')">
-    <span class="abbr">${escapeHTML(t.id)}</span>
-    <span class="arrow">›</span>
+    <span class="abbr">${escapeHTML(t.id)}</span><span class="arrow">›</span>
    </button>
   `).join('');
 }
@@ -826,46 +777,23 @@ function showTeam(id){
  const t=teams.find(x=>x.id===id);
  if(!t)return;
  lastPage='teams';
-
  function memberList(list){
-  return list.length
-   ?`<div class="names">${list.map(p=>personButton(p,'team',t.id)).join('')}</div>`
-   :'<div class="empty">未登録</div>';
+  return list.length?`<div class="names">${list.map(p=>personButton(p,'team',t.id)).join('')}</div>`:'<div class="empty">未登録</div>';
  }
-
  const history=t.history||[];
-
  document.getElementById('detailBack').onclick="go('teams')";
  document.getElementById('detailBack').setAttribute('onclick',"go('teams')");
-
  document.getElementById('detailContent').innerHTML=`
   <div class="detail-shell">
    <div class="detail-head">
-    <div class="eyebrow">TEAM PROFILE</div>
+    <div class="person-profile-title">TEAM PROFILE</div>
     <h2>${escapeHTML(t.id)}</h2>
     <div class="sub">${escapeHTML(t.name)}</div>
    </div>
-
-   <section class="detail-section">
-    <h3>ROSTER</h3>
-    ${memberList(t.players)}
-   </section>
-
-   <section class="detail-section">
-    <h3>COACH</h3>
-    ${memberList(t.coaches)}
-   </section>
-
-   <section class="detail-section">
-    <h3>MANAGER</h3>
-    ${memberList(t.managers)}
-   </section>
-
-   <section class="detail-section">
-    <h3>過去所属選手一覧</h3>
-    ${memberList(t.formerPlayers||[])}
-   </section>
-
+   <section class="detail-section"><h3>ROSTER</h3>${memberList(t.players)}</section>
+   <section class="detail-section"><h3>COACH</h3>${memberList(t.coaches)}</section>
+   <section class="detail-section"><h3>MANAGER</h3>${memberList(t.managers)}</section>
+   <section class="detail-section"><h3>過去所属選手一覧</h3>${memberList(t.formerPlayers||[])}</section>
    <section class="detail-section">
     <h3>HISTORY / RECORDS</h3>
     ${history.length?history.map(h=>`
@@ -894,9 +822,7 @@ const socialIcons={
 
 function socialRow(label,key,url){
  let actualUrl=url;
- if(key==='mirrativ'&&/^\d+$/.test(String(url||''))){
-  actualUrl='https://www.mirrativ.com/user/'+url;
- }
+ if(key==='mirrativ'&&/^\d+$/.test(String(url||'')))actualUrl='https://www.mirrativ.com/user/'+url;
  const safe=safeUrl(actualUrl);
  if(!safe)return '';
  return `
@@ -913,13 +839,25 @@ function socialRow(label,key,url){
 }
 
 /* =====================================
-   大会経歴・受賞実績
+   CAREER・ACHIEVEMENTS
    ===================================== */
 
+/* CAREER：活動歴 */
 function renderCareer(person){
+ const activities=person.activities||[];
+ if(!activities.length)return '<div class="empty">経歴・活動歴はまだ登録されていません。</div>';
+ return activities.map(item=>`
+  <div class="career-item">
+   <div class="career-period">${escapeHTML(item.period||'')}</div>
+   <div class="career-description">${escapeHTML(item.description||item.title||item.name||'')}</div>
+  </div>
+ `).join('');
+}
+
+/* ACHIEVEMENTS：大会経歴 */
+function renderTournamentHistory(person){
  const career=person.career||[];
  if(!career.length)return '<div class="empty">大会経歴はまだ登録されていません。</div>';
-
  return career.map(item=>`
   <div class="career-item">
    <div class="career-period">${escapeHTML(item.period||'')}</div>
@@ -928,10 +866,10 @@ function renderCareer(person){
  `).join('');
 }
 
+/* ACHIEVEMENTS：受賞実績 */
 function renderAwards(person){
  const awards=person.awards||[];
- if(!awards.length)return '<div class="empty">受賞実績はまだ登録されていません。</div>';
-
+ if(!awards.length)return '<div class="empty">受賞した賞はまだ登録されていません。</div>';
  return awards.map(item=>`
   <div class="award-item">
    <div class="award-period">${escapeHTML(item.period||'')}</div>
@@ -945,11 +883,13 @@ function renderAwards(person){
    ===================================== */
 
 function renderInformation(person){
- const information=person.information||[];
-
- if(!information.length){
-  return '<div class="empty">情報は未登録です。</div>';
- }
+ const information=[
+  {label:'年齢',value:person.birthday?calculateAge(person.birthday):'未登録'},
+  {label:'誕生日',value:person.birthday||'未登録'},
+  {label:'血液型',value:person.bloodType||'未登録'},
+  {label:'MBTI / 恋愛MBTI',value:(person.mbti||'未登録')+' / '+(person.loveMbti||'未登録')},
+  ...(person.information||[])
+ ];
 
  return `
   <div class="profile-grid">
@@ -970,17 +910,15 @@ function renderInformation(person){
 function showPlayerMatchData(id){
  const result=findPerson(id);
  if(!result)return;
-
  document.getElementById('detailBack').setAttribute('onclick','goBackFromPerson()');
  document.getElementById('detailContent').innerHTML=`
   <div class="detail-shell">
    <div class="detail-head">
-    <div class="eyebrow">PLAYER DATA</div>
     <h2>${escapeHTML(result.person.name)}</h2>
     <div class="sub">試合データ</div>
    </div>
    <section class="detail-section">
-    <h3>MATCH DATA</h3>
+    <h3>試合データ</h3>
     <div class="empty">個人の試合データは今後追加予定です。</div>
    </section>
   </div>
@@ -991,23 +929,17 @@ function showPlayerMatchData(id){
 function showPlayerArchive(id){
  const result=findPerson(id);
  if(!result)return;
-
  const archiveUrl=safeUrl(result.person.streamArchive||'');
- if(archiveUrl){
-  window.open(archiveUrl,'_blank','noopener,noreferrer');
-  return;
- }
-
+ if(archiveUrl){window.open(archiveUrl,'_blank','noopener,noreferrer');return;}
  document.getElementById('detailBack').setAttribute('onclick','goBackFromPerson()');
  document.getElementById('detailContent').innerHTML=`
   <div class="detail-shell">
    <div class="detail-head">
-    <div class="eyebrow">PLAYER ARCHIVES</div>
     <h2>${escapeHTML(result.person.name)}</h2>
     <div class="sub">配信アーカイブ</div>
    </div>
    <section class="detail-section">
-    <h3>STREAM ARCHIVES</h3>
+    <h3>配信アーカイブ</h3>
     <div class="empty">配信アーカイブはまだ登録されていません。</div>
    </section>
   </div>
@@ -1022,7 +954,6 @@ function showPlayerArchive(id){
 function showPerson(id,returnContext='players',teamId=''){
  const result=findPerson(id);
  if(!result)return;
-
  const {person,team,type}=result;
  personReturnContext=returnContext;
  personReturnTeamId=teamId;
@@ -1044,17 +975,13 @@ function showPerson(id,returnContext='players',teamId=''){
 
  const dutyTags=duties.length
   ?duties.map(duty=>`
-    <button class="info-tag" onclick="showTagResults('duty','${escapeHTML(duty)}')">
-     ${escapeHTML(duty)}
-    </button>
+    <button class="info-tag" onclick="showTagResults('duty','${escapeHTML(duty)}')">${escapeHTML(duty)}</button>
    `).join('')
   :'<span>未登録</span>';
 
  const characterTags=characters.length
   ?characters.map(character=>`
-    <button class="info-tag" onclick="showTagResults('character','${escapeHTML(character)}')">
-     ${escapeHTML(character)}
-    </button>
+    <button class="info-tag" onclick="showTagResults('character','${escapeHTML(character)}')">${escapeHTML(character)}</button>
    `).join('')
   :'<span>未登録</span>';
 
@@ -1075,77 +1002,47 @@ function showPerson(id,returnContext='players',teamId=''){
  document.getElementById('detailContent').innerHTML=`
   <div class="detail-shell">
    <div class="detail-head">
-    <div class="person-heading">
-     <h2>${escapeHTML(person.name)}</h2>
-    </div>
+    <div class="person-profile-title">PLAYER PROFILE</div>
+    <div class="person-heading"><h2>${escapeHTML(person.name)}</h2></div>
     <div class="sub">${escapeHTML(reading)}</div>
    </div>
 
    <section class="detail-section">
-    <h3>プロフィール</h3>
+    <h3>PROFILE</h3>
     <div class="profile-grid">
      <div class="profile-item">
-      <div class="profile-label">TEAM</div>
+      <div class="profile-label">所属チーム</div>
       <div class="profile-value">${teamName}</div>
      </div>
-
      <div class="profile-item">
-      <div class="profile-label">POSITION</div>
+      <div class="profile-label">ポジション</div>
       <div class="profile-value">${escapeHTML(position)}</div>
      </div>
-
      <div class="profile-item">
-      <div class="profile-label">DUTIES</div>
-      <div class="profile-value">
-       <div class="tag-list">${dutyTags}</div>
-      </div>
+      <div class="profile-label">職種</div>
+      <div class="profile-value"><div class="tag-list">${dutyTags}</div></div>
      </div>
-
      <div class="profile-item">
-      <div class="profile-label">CHARACTERS</div>
-      <div class="profile-value">
-       <div class="tag-list">${characterTags}</div>
-      </div>
-     </div>
-
-     <div class="profile-item">
-      <div class="profile-label">AGE</div>
-      <div class="profile-value">${escapeHTML(person.birthday?calculateAge(person.birthday):'未登録')}</div>
-     </div>
-
-     <div class="profile-item">
-      <div class="profile-label">BIRTHDAY</div>
-      <div class="profile-value">${escapeHTML(person.birthday||'未登録')}</div>
-     </div>
-
-     <div class="profile-item">
-      <div class="profile-label">BLOOD TYPE</div>
-      <div class="profile-value">${escapeHTML(person.bloodType||'未登録')}</div>
-     </div>
-
-     <div class="profile-item">
-      <div class="profile-label">MBTI / LOVE MBTI</div>
-      <div class="profile-value">
-       ${escapeHTML(person.mbti||'未登録')} / ${escapeHTML(person.loveMbti||'未登録')}
-      </div>
+      <div class="profile-label">得意キャラクター</div>
+      <div class="profile-value"><div class="tag-list">${characterTags}</div></div>
      </div>
     </div>
    </section>
 
    <details class="player-info-details">
-    <summary>情報</summary>
-    <div class="player-info-content">
-     ${renderInformation(person)}
-    </div>
+    <summary>INFORMATION</summary>
+    <div class="player-info-content">${renderInformation(person)}</div>
    </details>
 
    <section class="detail-section">
-    <h3>大会経歴</h3>
+    <h3>CAREER</h3>
     <div class="career-list">${renderCareer(person)}</div>
    </section>
 
    <section class="detail-section">
-    <h3>受賞実績</h3>
+    <h3>ACHIEVEMENTS</h3>
+    <div class="career-list">${renderTournamentHistory(person)}</div>
+    <div class="achievement-divider"></div>
     <div class="award-list">${renderAwards(person)}</div>
    </section>
 
@@ -1166,13 +1063,10 @@ function showPerson(id,returnContext='players',teamId=''){
 
    <section class="detail-section">
     <h3>SNS ACCOUNTS</h3>
-    <div class="social-list">
-     ${socialHTML||'<div class="empty">SNSは未登録です。</div>'}
-    </div>
+    <div class="social-list">${socialHTML||'<div class="empty">SNSは未登録です。</div>'}</div>
    </section>
   </div>
  `;
-
  go('detail');
 }
 
@@ -1183,21 +1077,15 @@ function showPerson(id,returnContext='players',teamId=''){
 const RELATIONSHIP_STORAGE_KEY='iv_esports_relationships_v1';
 
 function loadRelationshipData(){
- try{
-  return JSON.parse(localStorage.getItem(RELATIONSHIP_STORAGE_KEY)||'{}');
- }catch(e){
-  return {};
- }
+ try{return JSON.parse(localStorage.getItem(RELATIONSHIP_STORAGE_KEY)||'{}');}
+ catch(e){return {};}
 }
 
 let relationshipData=loadRelationshipData();
 
 function saveRelationshipData(){
- try{
-  localStorage.setItem(RELATIONSHIP_STORAGE_KEY,JSON.stringify(relationshipData));
- }catch(e){
-  alert('保存できませんでした。ブラウザの保存設定を確認してください。');
- }
+ try{localStorage.setItem(RELATIONSHIP_STORAGE_KEY,JSON.stringify(relationshipData));}
+ catch(e){alert('保存できませんでした。ブラウザの保存設定を確認してください。');}
 }
 
 function getRelationships(person){
@@ -1207,100 +1095,68 @@ function getRelationships(person){
 }
 
 function renderRelationshipPlayers(){
- const people=getAllRegisteredPeople()
-  .slice()
-  .sort((a,b)=>a.name.localeCompare(b.name));
-
+ const people=getAllRegisteredPeople().slice().sort((a,b)=>a.name.localeCompare(b.name));
  document.getElementById('relationshipPlayerList').innerHTML=
-  people.length
-   ?`<div class="names">${people.map(p=>`
-      <div class="person">
-       <button onclick="showRelationship('${escapeHTML(p.id)}')">
-        <span class="person-name">${escapeHTML(p.name)}</span>
-        ${p.reading?`<span class="person-reading">${escapeHTML(p.reading)}</span>`:''}
-       </button>
-       ${p.category?`<span class="role">${escapeHTML(p.category)}</span>`:''}
-      </div>
-     `).join('')}</div>`
-   :'<div class="empty">選手がまだ登録されていません。</div>';
+  people.length?`<div class="names">${people.map(p=>`
+   <div class="person">
+    <button onclick="showRelationship('${escapeHTML(p.id)}')">
+     <span class="person-name">${escapeHTML(p.name)}</span>
+     ${p.reading?`<span class="person-reading">${escapeHTML(p.reading)}</span>`:''}
+    </button>
+    ${p.category?`<span class="role">${escapeHTML(p.category)}</span>`:''}
+   </div>
+  `).join('')}</div>`:'<div class="empty">選手がまだ登録されていません。</div>';
 }
 
 function showRelationship(id){
  const result=findPerson(id);
  if(!result)return;
-
  const person=result.person;
  const relations=getRelationships(person);
  const people=getAllRegisteredPeople();
  const count=relations.length;
-
- let lineHTML='';
- let nodeHTML='';
- let labelHTML='';
-
- const centerX=300,centerY=180;
- const radiusX=215,radiusY=125;
+ let lineHTML='',nodeHTML='',labelHTML='';
+ const centerX=300,centerY=180,radiusX=215,radiusY=125;
 
  relations.forEach((rel,index)=>{
   const target=findPerson(rel.personId);
   if(!target)return;
-
   const angle=(-Math.PI/2)+(Math.PI*2*index/Math.max(count,1));
   const x=centerX+Math.cos(angle)*radiusX;
   const y=centerY+Math.sin(angle)*radiusY;
-
   lineHTML+=`<line class="network-line" x1="${centerX}" y1="${centerY}" x2="${x}" y2="${y}"/>`;
-
   nodeHTML+=`
-   <button class="network-person"
-    style="left:${x/6}px;top:${y/3.6}%"
-    onclick="showRelationship('${escapeHTML(target.person.id)}')">
-    ${escapeHTML(target.person.name)}
-   </button>
+   <button class="network-person" style="left:${x/6}px;top:${y/3.6}%"
+    onclick="showRelationship('${escapeHTML(target.person.id)}')">${escapeHTML(target.person.name)}</button>
   `;
-
   const labelX=centerX+(x-centerX)*.53;
   const labelY=centerY+(y-centerY)*.53;
-
-  labelHTML+=`
-   <span class="network-label" style="left:${labelX/6}px;top:${labelY/3.6}%">
-    ${escapeHTML(rel.label||'関係あり')}
-   </span>
-  `;
+  labelHTML+=`<span class="network-label" style="left:${labelX/6}px;top:${labelY/3.6}%">${escapeHTML(rel.label||'関係あり')}</span>`;
  });
 
- const options=people
-  .filter(p=>p.id!==person.id&&!relations.some(r=>r.personId===p.id))
+ const options=people.filter(p=>p.id!==person.id&&!relations.some(r=>r.personId===p.id))
   .sort((a,b)=>a.name.localeCompare(b.name))
-  .map(p=>`<option value="${escapeHTML(p.id)}">${escapeHTML(p.name)}</option>`)
-  .join('');
+  .map(p=>`<option value="${escapeHTML(p.id)}">${escapeHTML(p.name)}</option>`).join('');
 
  document.getElementById('detailBack').setAttribute('onclick',"go('relationships')");
-
  document.getElementById('detailContent').innerHTML=`
   <div class="detail-shell">
    <div class="detail-head">
-    <div class="eyebrow">PLAYER RELATIONSHIPS</div>
     <h2>${escapeHTML(person.name)}</h2>
     <div class="sub">個人相関図</div>
    </div>
-
    <section class="detail-section">
-    <h3>RELATIONSHIP MAP</h3>
+    <h3>相関図</h3>
     <p class="relationship-intro">中央の選手を中心に、関係のある選手を表示しています。周囲の選手を押すと、その選手の相関図に移動します。</p>
     <div class="network">
-     <svg viewBox="0 0 600 360" preserveAspectRatio="none">
-      ${lineHTML}
-     </svg>
+     <svg viewBox="0 0 600 360" preserveAspectRatio="none">${lineHTML}</svg>
      <div class="network-center">${escapeHTML(person.name)}</div>
-     ${nodeHTML}
-     ${labelHTML}
+     ${nodeHTML}${labelHTML}
     </div>
     ${count===0?'<div class="empty">まだ関係性が登録されていません。</div>':''}
    </section>
-
    <section class="detail-section">
-    <h3>RELATIONSHIP EDITOR</h3>
+    <h3>相関図編集</h3>
     <div class="relationship-list">
      ${relations.length?relations.map((rel,index)=>{
       const target=findPerson(rel.personId);
@@ -1313,12 +1169,8 @@ function showRelationship(id){
       `;
      }).join(''):'<div class="empty">登録された関係性はありません。</div>'}
     </div>
-
     <div class="relationship-form">
-     <select id="relationshipTarget">
-      <option value="">選手を選択</option>
-      ${options}
-     </select>
+     <select id="relationshipTarget"><option value="">選手を選択</option>${options}</select>
      <input id="relationshipLabel" placeholder="関係性（例：仲が良い）">
      <button class="small-button" onclick="addRelationship('${escapeHTML(person.id)}')">追加する</button>
     </div>
@@ -1326,31 +1178,17 @@ function showRelationship(id){
    </section>
   </div>
  `;
-
  go('detail');
 }
 
 function addRelationship(personId){
  const targetId=document.getElementById('relationshipTarget')?.value;
  const label=document.getElementById('relationshipLabel')?.value.trim();
-
- if(!targetId){
-  alert('関係する選手を選択してください。');
-  return;
- }
- if(!label){
-  alert('関係性を入力してください。');
-  return;
- }
-
- const person=findPerson(personId);
- const target=findPerson(targetId);
+ if(!targetId){alert('関係する選手を選択してください。');return;}
+ if(!label){alert('関係性を入力してください。');return;}
+ const person=findPerson(personId),target=findPerson(targetId);
  if(!person||!target)return;
-
- if(!relationshipData[personId]){
-  relationshipData[personId]=getRelationships(person.person).slice();
- }
-
+ if(!relationshipData[personId])relationshipData[personId]=getRelationships(person.person).slice();
  relationshipData[personId].push({personId:targetId,label:label});
  saveRelationshipData();
  showRelationship(personId);
@@ -1359,11 +1197,7 @@ function addRelationship(personId){
 function removeRelationship(personId,index){
  const result=findPerson(personId);
  if(!result)return;
-
- if(!relationshipData[personId]){
-  relationshipData[personId]=getRelationships(result.person).slice();
- }
-
+ if(!relationshipData[personId])relationshipData[personId]=getRelationships(result.person).slice();
  relationshipData[personId].splice(index,1);
  saveRelationshipData();
  showRelationship(personId);
