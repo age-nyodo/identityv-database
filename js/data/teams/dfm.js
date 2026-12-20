@@ -1,5 +1,5 @@
 const dfmTeam = {
-  id:'DFM',name:'Detonation Focus Me',players:[],coaches:[],managers:[],formerPlayers:[],history:[],records:[]},
+  id:'DFM',name:'Detonation Focus Me',
 players:[
    {
     id:'appai',name:'Appai',reading:'あっぱい',
