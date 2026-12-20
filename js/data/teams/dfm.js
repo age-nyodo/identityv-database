@@ -1,6 +1,6 @@
 const dfmTeam = {
   id:'DFM',name:'Detonation Focus Me',
-players:[
+ players:[
    {
     id:'appai',name:'Appai',reading:'あっぱい',
     duties:['解読','サブ救助'],
