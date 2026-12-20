@@ -8,7 +8,7 @@ const dfmTeam = {
     category:'サバイバー',
     position:'サバイバー',
     characters:['幻灯師','レディファウロ','作曲家','闘牛士'],
-    birthday:'不明',bloodType:'不明',mbti:'不明',loveMbti:'不明',
+    age:'23',birthday:'2003.5.14',bloodType:'A',mbti:'ISFP',loveMbti:'不明',
     information:[
      {label:'ファンマーク',value:'🚀'}
     ],
