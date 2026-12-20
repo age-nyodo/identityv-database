@@ -115,5 +115,87 @@ function placeholder(title){document.getElementById('placeholderTitle').textCont
 function globalFind(value){if(!value)return;go('players');document.getElementById('globalSearch').value=value;renderPlayers()}
 document.getElementById('teamFilter').innerHTML='<option value="">すべてのチーム</option>'+teams.map(t=>`<option value="${t.id}">${t.id}</option>`).join('');
 renderPlayers();renderTeams();
+ // ===== 一時編集機能 =====
+
+function toggleEdit(){
+  editing = !editing;
+  document.getElementById('app').classList.toggle('editing', editing);
+  document.getElementById('editToggle').textContent =
+    editing ? '編集モード ON' : '編集モード OFF';
+  renderPlayers();
+  renderTeams();
+}
+
+function saveDatabase(){
+  localStorage.setItem('idv_database', JSON.stringify({
+    teams: teams,
+    retired: retired
+  }));
+  alert('保存しました！');
+}
+
+function addPlayerToTeam(id){
+  if(!editing) return;
+  const name = prompt('追加する選手名');
+  if(!name || !name.trim()) return;
+
+  const team = teams.find(t => t.id === id);
+  team.players.push(name.trim());
+  saveDatabase();
+  renderPlayers();
+  showTeam(id);
+}
+
+function addCoachToTeam(id){
+  if(!editing) return;
+  const name = prompt('追加するコーチ名');
+  if(!name || !name.trim()) return;
+
+  const team = teams.find(t => t.id === id);
+  team.coaches.push(name.trim());
+  saveDatabase();
+  renderPlayers();
+  showTeam(id);
+}
+
+function addRetiredPlayer(){
+  if(!editing) return;
+  const name = prompt('引退選手の名前');
+  if(!name || !name.trim()) return;
+
+  retired.push(name.trim());
+  saveDatabase();
+  renderPlayers();
+}
+
+function removePlayer(id, type, index){
+  if(!editing) return;
+  if(!confirm('この登録を削除しますか？')) return;
+
+  const team = teams.find(t => t.id === id);
+  if(type === 'player') team.players.splice(index,1);
+  else team.coaches.splice(index,1);
+
+  saveDatabase();
+  renderPlayers();
+  showTeam(id);
+}
+
+function renamePlayer(id, type, index){
+  if(!editing) return;
+
+  const team = teams.find(t => t.id === id);
+  const list = type === 'player' ? team.players : team.coaches;
+  const name = prompt('新しい名前', list[index]);
+
+  if(!name || !name.trim()) return;
+
+  list[index] = name.trim();
+  saveDatabase();
+  renderPlayers();
+  showTeam(id);
+}
+
+let editing = false;
 </script>
 </body></html>
