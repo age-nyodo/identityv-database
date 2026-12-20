@@ -477,7 +477,16 @@ const teams=[
     rosterRole:'リーダー',
     characters:['弓使い','呪術師','骨董商','オフェンス','闘牛士'],
     birthday:'2001.9.28',bloodType:'B',mbti:'ESTP-T',loveMbti:'FAPO',
+    information:[
+     {label:'ファンマーク',value:'😼'}
+    ],
     teamStart:'2021/7',
+    activities:[
+     {period:'2019.7',description:'DT_Nyodo'},
+     {period:'2020.2',description:'ALC_Nyodo'},
+     {period:'2020.4',description:'Rs_Nyado'},
+     {period:'2021.7',description:'AXIZ_Nyan'}
+    ],
     career:[
      {period:'2023.5',description:'Call of Abyss Ⅵ / ベスト12'},
      {period:'2023.7',description:'Identity V Japan League 2023 Summer / 6位'},
@@ -501,6 +510,7 @@ const teams=[
      xSub:'https://x.com/nyansabu_?s=21',
      youtube:'https://youtube.com/@nyan_3150?si=pNgJ3RPn4JpukEhA',
      tiktok:'https://www.tiktok.com/@berowow_?_r=1&_t=ZS-9CNnOVlVQg8',
+     instagram:'https://www.instagram.com/nyan_3150?lqvp=MWVhNjc3OXYxamwzNQ==',
      mirrativ:'9797309'
     }
    },
@@ -991,7 +1001,8 @@ function showPerson(id,returnContext='players',teamId=''){
   socialRow('X sub','x',socials.xSub),
   socialRow('YouTube','youtube',socials.youtube),
   socialRow('TikTok','tiktok',socials.tiktok),
-  socialRow('ミラティブ','mirrativ',socials.mirrativ)
+  socialRow('Instagram','instagram',socials.instagram),
+  socialRow('Mirrativ','mirrativ',socials.mirrativ)
  ].filter(Boolean).join('');
 
  const reading=person.reading||'読み方未登録';
