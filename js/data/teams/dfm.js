@@ -36,4 +36,4 @@ const dfmTeam = {
      x:'https://x.com/hitomisiri_des?s=21',
      youtube:'https://youtube.com/@appaidekkk?si=ZD1iDWWIS6JiltQo',
     }
-   },
+   };
