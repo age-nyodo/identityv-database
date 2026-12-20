@@ -1,3 +1,4 @@
+
 const dfmTeam = {
   id:'DFM',name:'DetonatioN FocusMe',
   players:[
@@ -12,8 +13,8 @@ const dfmTeam = {
      {label:'ファンマーク',value:'🚀'}
     ],
     activities:[
-     {period:'2023.2-2023.6',description:'JW_Appai'}
-     {period:'2023.6-2025.5',description:'FAV_Appai'}
+     {period:'2023.2-2023.6',description:'JW_Appai'},
+     {period:'2023.6-2025.5',description:'FAV_Appai'},
      {period:'2025.5-現在',description:'DFM_Appai'}
     ],
     career:[
@@ -29,11 +30,17 @@ const dfmTeam = {
      {period:'2026.5',description:'Call of the Abyss Ⅸ / ベスト20'},
      {period:'2026.8',description:'Identity V Japan League 2026 Summer / 7位'}
     ],
-    awards:[
-    ],
+    awards:[],
     streamArchive:'',
     socials:{
      x:'https://x.com/hitomisiri_des?s=21',
-     youtube:'https://youtube.com/@appaidekkk?si=ZD1iDWWIS6JiltQo',
+     youtube:'https://youtube.com/@appaidekkk?si=ZD1iDWWIS6JiltQo'
     }
-   };
+   }
+  ],
+  coaches:[],
+  managers:[],
+  formerPlayers:[],
+  history:[],
+  records:[]
+};
