@@ -1,3 +1,4 @@
+
 /* =====================================
    ページ管理
    ===================================== */
@@ -7,9 +8,25 @@ let lastPage='players';
 let personReturnContext='players';
 let personReturnTeamId='';
 
+// 詳細ページの移動履歴
+let detailHistory=[];
+
+function rememberDetailPage(){
+ const detail=document.getElementById('detail');
+
+ if(!detail.classList.contains('active'))return;
+
+ detailHistory.push({
+  content:document.getElementById('detailContent').innerHTML,
+  backAction:document.getElementById('detailBack').getAttribute('onclick'),
+  scrollY:window.scrollY
+ });
+}
+
 function go(id,btn){
  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
  document.getElementById(id).classList.add('active');
+
  if(btn){
   document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
   btn.classList.add('active');
@@ -19,7 +36,9 @@ function go(id,btn){
    .find(x=>x.textContent.trim().toLowerCase()===id);
   if(target)target.classList.add('active');
  }
+
  window.scrollTo(0,0);
+
  if(id==='players')renderPlayers();
  if(id==='teams')renderTeams();
  if(id==='relationships')renderRelationshipPlayers();
@@ -33,8 +52,28 @@ function focusGlobalSearch(){
 }
 
 function goBackFromPerson(){
- if(personReturnContext==='team'&&personReturnTeamId)showTeam(personReturnTeamId);
- else go('players');
+ if(detailHistory.length){
+  const previous=detailHistory.pop();
+
+  document.getElementById('detailContent').innerHTML=previous.content;
+  document.getElementById('detailBack').setAttribute(
+   'onclick',
+   previous.backAction||'goBackFromPerson()'
+  );
+
+  window.scrollTo(0,previous.scrollY||0);
+  return;
+ }
+
+ if(personReturnContext==='team'&&personReturnTeamId){
+  showTeam(personReturnTeamId);
+ }else if(personReturnContext==='relationships'){
+  go('relationships');
+ }else if(personReturnContext==='teams'){
+  go('teams');
+ }else{
+  go('players');
+ }
 }
 
 /* =====================================
@@ -114,6 +153,8 @@ function personButton(person,returnContext='players',teamId=''){
    ===================================== */
 
 function showTagResults(type,value){
+ rememberDetailPage();
+
  const people=getAllRegisteredPeople()
   .filter(person=>{
    if(type==='duty')return (person.duties||[]).includes(value);
@@ -121,14 +162,18 @@ function showTagResults(type,value){
    return false;
   })
   .sort((a,b)=>a.name.localeCompare(b.name));
+
  const grouped={};
+
  people.forEach(person=>{
   const result=findPerson(person.id);
   const teamName=result?.team?.id||'その他';
   if(!grouped[teamName])grouped[teamName]=[];
   grouped[teamName].push(person);
  });
+
  let html='';
+
  if(!people.length)html='<div class="empty">該当する選手はまだ登録されていません。</div>';
  else{
   html=Object.keys(grouped).sort((a,b)=>a.localeCompare(b)).map(teamName=>`
@@ -143,7 +188,9 @@ function showTagResults(type,value){
    </div>
   `).join('');
  }
+
  document.getElementById('detailBack').setAttribute('onclick','goBackFromPerson()');
+
  document.getElementById('detailContent').innerHTML=`
   <div class="detail-shell">
    <div class="detail-head">
@@ -156,6 +203,7 @@ function showTagResults(type,value){
    </section>
   </div>
  `;
+
  go('detail');
 }
 
@@ -175,12 +223,14 @@ function renderPlayers(){
  const q=(document.getElementById('globalSearch')?.value||'').toLowerCase().trim();
  const filter=document.getElementById('teamFilter').value;
  let html='',count=0;
+
  if(currentTab==='retired'){
   const list=retired.filter(p=>personSearchText(p).includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
   count=list.length;
   html=list.length?`<div class="roster-wrap"><div class="names">${list.map(p=>personButton(p,'players')).join('')}</div></div>`:'<div class="empty">該当する選手はいません。</div>';
  }else{
   html='<div class="roster-wrap">';
+
   teams.filter(t=>
    (!filter||t.id===filter)&&
    (!q||t.id.toLowerCase().includes(q)||t.name.toLowerCase().includes(q)||getAllPeople(t).some(p=>personSearchText(p).includes(q)))
@@ -188,8 +238,11 @@ function renderPlayers(){
    const players=t.players.filter(p=>
     !q||personSearchText(p).includes(q)||t.id.toLowerCase().includes(q)||t.name.toLowerCase().includes(q)
    ).slice().sort((a,b)=>a.name.localeCompare(b.name));
+
    if(!players.length)return;
+
    count+=players.length;
+
    html+=`
     <div class="group">
      <div class="groupname">${escapeHTML(t.id)}<small>${escapeHTML(t.name)}</small></div>
@@ -197,9 +250,12 @@ function renderPlayers(){
     </div>
    `;
   });
+
   html+='</div>';
+
   if(!count)html='<div class="empty">該当する選手はいません。</div>';
  }
+
  document.getElementById('playerList').innerHTML=html;
  document.getElementById('playerCount').textContent=count+' RECORDS';
 }
@@ -218,15 +274,27 @@ function renderTeams(){
 }
 
 function showTeam(id){
+ if(document.getElementById('detail').classList.contains('active')){
+  rememberDetailPage();
+ }else{
+  detailHistory=[];
+  personReturnContext='teams';
+  personReturnTeamId='';
+ }
+
  const t=teams.find(x=>x.id===id);
  if(!t)return;
+
  lastPage='teams';
+
  function memberList(list){
   return list.length?`<div class="names">${list.map(p=>personButton(p,'team',t.id)).join('')}</div>`:'<div class="empty">未登録</div>';
  }
+
  const history=t.history||[];
- document.getElementById('detailBack').onclick="go('teams')";
- document.getElementById('detailBack').setAttribute('onclick',"go('teams')");
+
+ document.getElementById('detailBack').setAttribute('onclick','goBackFromPerson()');
+
  document.getElementById('detailContent').innerHTML=`
   <div class="detail-shell">
    <div class="detail-head">
@@ -249,6 +317,7 @@ function showTeam(id){
    </section>
   </div>
  `;
+
  go('detail');
 }
 
@@ -266,9 +335,12 @@ const socialIcons={
 
 function socialRow(label,key,url){
  let actualUrl=url;
+
  if(key==='mirrativ'&&/^\d+$/.test(String(url||'')))actualUrl='https://www.mirrativ.com/user/'+url;
+
  const safe=safeUrl(actualUrl);
  if(!safe)return '';
+
  return `
   <a class="social-link" href="${escapeHTML(safe)}" target="_blank" rel="noopener noreferrer"
      onclick="window.open(this.href,'_blank','noopener,noreferrer');return false;">
@@ -289,7 +361,9 @@ function socialRow(label,key,url){
 /* CAREER：活動歴 */
 function renderCareer(person){
  const activities=person.activities||[];
+
  if(!activities.length)return '<div class="empty">経歴・活動歴はまだ登録されていません。</div>';
+
  return activities.map(item=>`
   <div class="career-item">
    <div class="career-period">${escapeHTML(item.period||'')}</div>
@@ -301,7 +375,9 @@ function renderCareer(person){
 /* ACHIEVEMENTS：大会経歴 */
 function renderTournamentHistory(person){
  const career=person.career||[];
+
  if(!career.length)return '<div class="empty">大会経歴はまだ登録されていません。</div>';
+
  return career.map(item=>`
   <div class="career-item">
    <div class="career-period">${escapeHTML(item.period||'')}</div>
@@ -313,7 +389,9 @@ function renderTournamentHistory(person){
 /* ACHIEVEMENTS：受賞実績 */
 function renderAwards(person){
  const awards=person.awards||[];
+
  if(!awards.length)return '<div class="empty">受賞した賞はまだ登録されていません。</div>';
+
  return awards.map(item=>`
   <div class="award-item">
    <div class="award-period">${escapeHTML(item.period||'')}</div>
@@ -354,7 +432,11 @@ function renderInformation(person){
 function showPlayerMatchData(id){
  const result=findPerson(id);
  if(!result)return;
+
+ rememberDetailPage();
+
  document.getElementById('detailBack').setAttribute('onclick','goBackFromPerson()');
+
  document.getElementById('detailContent').innerHTML=`
   <div class="detail-shell">
    <div class="detail-head">
@@ -367,15 +449,25 @@ function showPlayerMatchData(id){
    </section>
   </div>
  `;
+
  go('detail');
 }
 
 function showPlayerArchive(id){
  const result=findPerson(id);
  if(!result)return;
+
  const archiveUrl=safeUrl(result.person.streamArchive||'');
- if(archiveUrl){window.open(archiveUrl,'_blank','noopener,noreferrer');return;}
+
+ if(archiveUrl){
+  window.open(archiveUrl,'_blank','noopener,noreferrer');
+  return;
+ }
+
+ rememberDetailPage();
+
  document.getElementById('detailBack').setAttribute('onclick','goBackFromPerson()');
+
  document.getElementById('detailContent').innerHTML=`
   <div class="detail-shell">
    <div class="detail-head">
@@ -388,6 +480,7 @@ function showPlayerArchive(id){
    </section>
   </div>
  `;
+
  go('detail');
 }
 
@@ -396,9 +489,17 @@ function showPlayerArchive(id){
    ===================================== */
 
 function showPerson(id,returnContext='players',teamId=''){
+ if(document.getElementById('detail').classList.contains('active')){
+  rememberDetailPage();
+ }else{
+  detailHistory=[];
+ }
+
  const result=findPerson(id);
  if(!result)return;
+
  const {person,team,type}=result;
+
  personReturnContext=returnContext;
  personReturnTeamId=teamId;
  lastPage=returnContext==='team'?'teams':'players';
@@ -430,6 +531,7 @@ function showPerson(id,returnContext='players',teamId=''){
   :'<span>未登録</span>';
 
  const socials=person.socials||{};
+
  const socialHTML=[
   socialRow('X','x',socials.x),
   socialRow('X sub','x',socials.xSub),
@@ -512,6 +614,7 @@ function showPerson(id,returnContext='players',teamId=''){
    </section>
   </div>
  `;
+
  go('detail');
 }
 
@@ -541,6 +644,7 @@ function getRelationships(person){
 
 function renderRelationshipPlayers(){
  const people=getAllRegisteredPeople().slice().sort((a,b)=>a.name.localeCompare(b.name));
+
  document.getElementById('relationshipPlayerList').innerHTML=
   people.length?`<div class="names">${people.map(p=>`
    <div class="person">
@@ -553,29 +657,47 @@ function renderRelationshipPlayers(){
   `).join('')}</div>`:'<div class="empty">選手がまだ登録されていません。</div>';
 }
 
-function showRelationship(id){
+function showRelationship(id,remember=true){
+ if(remember){
+  if(document.getElementById('detail').classList.contains('active')){
+   rememberDetailPage();
+  }else{
+   detailHistory=[];
+   personReturnContext='relationships';
+   personReturnTeamId='';
+  }
+ }
+
  const result=findPerson(id);
  if(!result)return;
+
  const person=result.person;
  const relations=getRelationships(person);
  const people=getAllRegisteredPeople();
  const count=relations.length;
+
  let lineHTML='',nodeHTML='',labelHTML='';
+
  const centerX=300,centerY=180,radiusX=215,radiusY=125;
 
  relations.forEach((rel,index)=>{
   const target=findPerson(rel.personId);
   if(!target)return;
+
   const angle=(-Math.PI/2)+(Math.PI*2*index/Math.max(count,1));
   const x=centerX+Math.cos(angle)*radiusX;
   const y=centerY+Math.sin(angle)*radiusY;
+
   lineHTML+=`<line class="network-line" x1="${centerX}" y1="${centerY}" x2="${x}" y2="${y}"/>`;
+
   nodeHTML+=`
    <button class="network-person" style="left:${x/6}px;top:${y/3.6}%"
     onclick="showRelationship('${escapeHTML(target.person.id)}')">${escapeHTML(target.person.name)}</button>
   `;
+
   const labelX=centerX+(x-centerX)*.53;
   const labelY=centerY+(y-centerY)*.53;
+
   labelHTML+=`<span class="network-label" style="left:${labelX/6}px;top:${labelY/3.6}%">${escapeHTML(rel.label||'関係あり')}</span>`;
  });
 
@@ -583,7 +705,8 @@ function showRelationship(id){
   .sort((a,b)=>a.name.localeCompare(b.name))
   .map(p=>`<option value="${escapeHTML(p.id)}">${escapeHTML(p.name)}</option>`).join('');
 
- document.getElementById('detailBack').setAttribute('onclick',"go('relationships')");
+ document.getElementById('detailBack').setAttribute('onclick','goBackFromPerson()');
+
  document.getElementById('detailContent').innerHTML=`
   <div class="detail-shell">
    <div class="detail-head">
@@ -623,29 +746,36 @@ function showRelationship(id){
    </section>
   </div>
  `;
+
  go('detail');
 }
 
 function addRelationship(personId){
  const targetId=document.getElementById('relationshipTarget')?.value;
  const label=document.getElementById('relationshipLabel')?.value.trim();
+
  if(!targetId){alert('関係する選手を選択してください。');return;}
  if(!label){alert('関係性を入力してください。');return;}
+
  const person=findPerson(personId),target=findPerson(targetId);
  if(!person||!target)return;
+
  if(!relationshipData[personId])relationshipData[personId]=getRelationships(person.person).slice();
+
  relationshipData[personId].push({personId:targetId,label:label});
  saveRelationshipData();
- showRelationship(personId);
+ showRelationship(personId,false);
 }
 
 function removeRelationship(personId,index){
  const result=findPerson(personId);
  if(!result)return;
+
  if(!relationshipData[personId])relationshipData[personId]=getRelationships(result.person).slice();
+
  relationshipData[personId].splice(index,1);
  saveRelationshipData();
- showRelationship(personId);
+ showRelationship(personId,false);
 }
 
 /* =====================================
@@ -663,12 +793,18 @@ function placeholder(title){
 
 function globalFind(value){
  currentTab='active';
+
+ detailHistory=[];
+
  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
  document.getElementById('players').classList.add('active');
+
  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
  document.querySelectorAll('.tabs .tab').forEach(x=>x.classList.remove('active'));
+
  document.querySelector('[data-tab="active"]').classList.add('active');
  document.getElementById('teamFilter').value='';
+
  renderPlayers();
  window.scrollTo(0,0);
 }
