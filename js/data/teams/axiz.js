@@ -21,7 +21,7 @@ const axizTeam = {
      {period:'2021.5-',description:'AXZ_Nyan / AXIZ_Nyan'}
     ],
     career:[
-     {period:'2021.3',description:'Call of Abyss Ⅳ 日本地区予選 / 3位'}
+     {period:'2021.3',description:'Call of Abyss Ⅳ 日本地区予選 / 3位'},
      {period:'2021.7',description:'Identity V Championship 2021 Summer / ベスト8'},
      {period:'2021.12',description:'Identity V Championship 2021 Fall / 3位'},
      {period:'2022.7',description:'Identity V Japan League 2022 Summer / ベスト8'},
